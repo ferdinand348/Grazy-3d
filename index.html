@@ -37,10 +37,32 @@ const facadeMats=Array.from({length:12},(_,i)=>canvasFacade(i%4===0?'loft':'towe
 const ground=block(600,1,500,mat(0x737b77),0,-.8,0);
 block(90,.7,490,water,-28,-.35,0);
 function road(x,z,w,d,orientation='x'){block(w,.18,d,asphalt,x,.02,z);if(orientation==='z'){for(let a=-d/2+4;a<d/2-2;a+=13)block(.14,.025,3.2,white,x,.12,z+a);for(let side of [-1,1])block(w,.13,.28,curb,x,.15,z+side*d/2)}else{for(let a=-w/2+4;a<w/2-2;a+=13)block(3.2,.025,.14,white,x+a,.12,z);for(let side of [-1,1])block(.28,.13,d,curb,x+side*w/2,.15,z)}}
-for(let x=30;x<235;x+=27){road(x,0,14,470,'z');block(2,.25,470,curb,x-8,.13,0);block(2,.25,470,curb,x+8,.13,0)}
-for(let z=-220;z<230;z+=28){road(130,z,205,14,'x');block(205,.25,2,curb,130,.13,z-8);block(205,.25,2,curb,130,.13,z+8)}
+// Manhattan streets are loaded from OpenStreetMap road centre lines below.
 for(let x=-205;x<-68;x+=25){road(x,0,13,470,'z');block(1.7,.22,470,curb,x-7.5,.12,0);block(1.7,.22,470,curb,x+7.5,.12,0)}
 for(let z=-220;z<230;z+=27)road(-135,z,145,13,'x');
+// Real street centre-lines from OpenStreetMap (ODbL attribution; no proprietary map tiles)
+async function loadOSMStreets(){
+ const bbox="40.742,-73.999,40.769,-73.970";
+ const query='[out:json][timeout:25];(way["highway"]('+bbox+'););out geom;';
+ try{
+  const res=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query)});
+  if(!res.ok)throw new Error("Overpass HTTP "+res.status);
+  const data=await res.json();let segments=0;
+  const widths={motorway:12,trunk:11,primary:10,secondary:8,tertiary:6,residential:4.7,unclassified:4.5,service:3.2};
+  for(const way of data.elements||[]){if(!way.geometry||way.geometry.length<2)continue;
+   const width=widths[way.tags?.highway]||4.5;
+   for(let i=1;i<way.geometry.length;i++){
+    const a=geoToWorld(way.geometry[i-1].lon,way.geometry[i-1].lat),b=geoToWorld(way.geometry[i].lon,way.geometry[i].lat);
+    const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<.2)continue;
+    const strip=block(width,.14,len,asphalt,(a.x+b.x)/2,.035,(a.z+b.z)/2);
+    strip.rotation.y=Math.atan2(dx,dz);segments++;
+   }
+  }
+  document.querySelector("#zone").textContent="NYC GIS + OSM / STREET NETWORK LOADED";
+  console.info("OpenStreetMap: rendered",segments,"road segments");
+ }catch(err){console.warn("OpenStreetMap streets unavailable:",err)}
+}
+loadOSMStreets();
 // crosswalks, manhole covers, lane reflectors
 for(let z=-210;z<215;z+=56)for(let x=25;x<225;x+=27){for(let k=-4;k<=4;k++)block(1.5,.035,.7,white,x+k*1.7,.14,z+7)}
 for(let i=0;i<80;i++){const x=-190+rnd()*400,z=-210+rnd()*420;const cover=mesh(new THREE.CylinderGeometry(.55,.55,.05,20),steel,x,.15,z);cover.rotation.x=Math.PI/2}
