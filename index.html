@@ -27,7 +27,7 @@
  <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>SPACE — BRAKE<br>G — GOOGLE 3D CITY VIEW</div>
  <div id="cross"></div><div id="tip">CLICK TO CAPTURE MOUSE · ESC TO RELEASE</div>
 </div>
-<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 07 · MANHATTAN LANDMARKS</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen, Hoboken-Gebäuden und markanten Manhattan-Wahrzeichen. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
+<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 08 · CITY BLOCK DETAIL</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen, ergänzten Gehwegen, Hoboken-Gebäuden und markanten Manhattan-Wahrzeichen. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -62,8 +62,17 @@ async function loadOSMStreets(){
    for(let i=1;i<way.geometry.length;i++){
     const a=geoToWorld(way.geometry[i-1].lon,way.geometry[i-1].lat),b=geoToWorld(way.geometry[i].lon,way.geometry[i].lat);
     const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<.2)continue;
-    const strip=block(width,.14,len,asphalt,(a.x+b.x)/2,.035,(a.z+b.z)/2);
-    strip.rotation.y=Math.atan2(dx,dz);strip.castShadow=false;strip.receiveShadow=false;segments++;
+    const angle=Math.atan2(dx,dz),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
+    const strip=block(width,.14,len,asphalt,mx,.035,mz);
+    strip.rotation.y=angle;strip.castShadow=false;strip.receiveShadow=false;
+    // Raised sidewalk ribbons on both sides make the street grid read as city blocks.
+    const sideOffset=width/2+.95;
+    for(const side of [-1,1]){
+     const sx=mx+Math.cos(angle)*sideOffset,sz=mz-Math.sin(angle)*sideOffset;
+     const walk=block(1.7,.22,len,concrete,sx,.13,sz);
+     walk.rotation.y=angle;walk.castShadow=false;walk.receiveShadow=false;
+    }
+    segments++;
    }
   }
   document.querySelector("#zone").textContent="NYC GIS + OSM / STREET NETWORK LOADED";
@@ -99,12 +108,12 @@ function addOfficialFootprint(poly,heightFeet,idx){
 }
 async function loadOfficialNYC(){
  const where="within_box(the_geom,40.780,-74.045,40.730,-73.965)";
- const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"3200"});
+ const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"5200"});
  try{
   const res=await fetch("https://data.cityofnewyork.us/resource/5zhs-2jue.json?"+params.toString(),{headers:{Accept:"application/json"}});
   if(!res.ok)throw new Error("NYC Open Data HTTP "+res.status);
   const rows=await res.json();let count=0;
-  for(let i=0;i<Math.min(rows.length,3200);i++){const g=rows[i].the_geom;if(!g?.coordinates)continue;
+  for(let i=0;i<Math.min(rows.length,5200);i++){const g=rows[i].the_geom;if(!g?.coordinates)continue;
    const polygons=g.type==="Polygon"?[g.coordinates]:g.coordinates;
    for(const p of polygons){addOfficialFootprint(p,rows[i].height_roof,i);count++}
   }
