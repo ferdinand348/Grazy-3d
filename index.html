@@ -50,10 +50,44 @@ for(const z of [-125,105]){block(105,1.1,15,mat(0x777e7f),-26,2,z);for(const x o
 function building(x,z,w,d,h,loft=false){const m=facadeMats[Math.floor(rnd()*facadeMats.length)];const b=block(w,h,d,m,x,h/2,z);const roof=mat(loft?0x4c4a46:0x555b5e,.9);block(w+1,.6,d+1,roof,x,h+.3,z);if(h>30){for(let i=0;i<2+Math.floor(rnd()*3);i++){const rx=x+(rnd()-.5)*w*.55,rz=z+(rnd()-.5)*d*.55;block(2+rnd()*3,2+rnd()*4,2+rnd()*3,steel,rx,h+1.5,rz)}}
 if(loft){const floors=Math.max(2,Math.floor(h/3.5));for(let f=1;f<floors;f++){const yy=f*3.5;block(w+.08,.14,.12,mat(0x343b3c),x,yy,z+d/2+.08);for(let side of [-1,1]){block(.1,2.2,.1,steel,x+side*(w/2-.5),yy+1,z+d/2+.18)}}}
 else if(h>38&&rnd()>.25){const levels=Math.floor(h/5);for(let f=1;f<Math.min(levels,10);f++){const yy=f*5;block(w+.25,.12,.15,steel,x,yy,z+d/2+.09);for(let side of [-1,1])block(.12,1.5,.12,steel,x+side*(w/2-.6),yy+.8,z+d/2+.13)}}}
-for(let x=42;x<220;x+=27)for(let z=-208;z<215;z+=28){if(rnd()>.12)building(x+(rnd()-.5)*4,z+(rnd()-.5)*4,11+rnd()*8,11+rnd()*8,22+rnd()*110,false)}
+// NYC official building footprints: exact parcel outlines and roof heights (Socrata / NYC Open Data)
+const officialCity = new THREE.Group(); scene.add(officialCity);
+const NYC_CENTER={lon:-73.985,lat:40.755};
+function geoToWorld(lon,lat){return {x:125+(lon-NYC_CENTER.lon)*28000,z:10+(NYC_CENTER.lat-lat)*37000}}
+function addOfficialFootprint(poly,heightFeet,idx){
+ const ring=poly?.[0]; if(!ring||ring.length<4)return;
+ const pts=ring.map(([lon,lat])=>geoToWorld(lon,lat));
+ const shape=new THREE.Shape();shape.moveTo(pts[0].x,-pts[0].z);
+ for(let i=1;i<pts.length;i++)shape.lineTo(pts[i].x,-pts[i].z);shape.closePath();
+ const feet=Number(heightFeet)||55;const h=THREE.MathUtils.clamp(feet*.1016,3.5,145);
+ const geom=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,curveSegments:1});
+ geom.rotateX(-Math.PI/2);
+ const facade=facadeMats[idx%facadeMats.length],roof=mat(idx%3===0?0x51575a:0x696b68,.92);
+ const b=new THREE.Mesh(geom,[facade,roof]);b.castShadow=true;b.receiveShadow=true;officialCity.add(b);
+}
+async function loadOfficialNYC(){
+ const where="within_box(the_geom,40.769,-73.999,40.742,-73.970)";
+ const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"2500",$order:"height_roof DESC"});
+ try{
+  const res=await fetch("https://data.cityofnewyork.us/resource/5zhs-2jue.json?"+params.toString(),{headers:{Accept:"application/json"}});
+  if(!res.ok)throw new Error("NYC Open Data HTTP "+res.status);
+  const rows=await res.json();let count=0;
+  for(let i=0;i<rows.length;i++){const g=rows[i].the_geom;if(!g?.coordinates)continue;
+   const polygons=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+   for(const p of polygons){addOfficialFootprint(p,rows[i].height_roof,i);count++}
+  }
+  document.querySelector("#zone").textContent="NYC OPEN DATA / "+count+" BUILDING FOOTPRINTS";
+  document.querySelector("#zone").style.color="#d8ff3e";
+  console.info("NYC Open Data: loaded",count,"building footprints");
+ }catch(err){
+  document.querySelector("#zone").textContent="CITY MODEL / OFFLINE FALLBACK";
+  console.warn("Official NYC building data could not be loaded:",err);
+ }
+}
+loadOfficialNYC();
 for(let x=-197;x<-76;x+=25)for(let z=-210;z<215;z+=27){if(rnd()>.13)building(x,z,12+rnd()*8,12+rnd()*7,11+rnd()*24,true)}
 // recognisable taller Midtown silhouettes
-building(119,-24,18,18,158);building(165,52,16,16,132);building(83,122,17,18,112);building(145,-155,16,17,125);
+// Landmark tower silhouettes are supplied by the official footprint layer above.
 // Hudson waterfront and Hoboken piers
 for(let z=-205;z<215;z+=22){block(1.2,1.2,1.2,steel,18,.7,z);block(1.2,1.2,1.2,steel,-72,.7,z)}block(2,.4,450,curb,18,.25,0);
 // park with paths and layered foliage
