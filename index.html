@@ -23,11 +23,11 @@
 <div id="hud">
  <div class="mast"><strong>NEW YORK<br>AFTER HOURS</strong><span>MANHATTAN / HOBOKEN — OPEN CITY</span></div>
  <div class="coords"><b id="district">MIDTOWN MANHATTAN</b><br><span id="position">40.7549° N · 73.9840° W</span><br><span id="speed">ON FOOT</span></div>
- <div class="panel"><b id="zone">CITY STATUS / BUILD 06</b><br>MODE <span id="mode">THIRD PERSON</span><br>VEHICLE <span id="vehicle">NONE</span></div>
- <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>SPACE — BRAKE<br>G — GOOGLE 3D CITY VIEW</div>
+ <div class="panel"><b id="zone">CITY STATUS / BUILD 09</b><br>MODE <span id="mode">THIRD PERSON</span><br>VEHICLE <span id="vehicle">NONE</span></div>
+ <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>A / D — STEER LEFT / RIGHT<br>SPACE — BRAKE<br>G — GOOGLE 3D CITY VIEW</div>
  <div id="cross"></div><div id="tip">CLICK TO CAPTURE MOUSE · ESC TO RELEASE</div>
 </div>
-<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 08 · CITY BLOCK DETAIL</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen, ergänzten Gehwegen, Hoboken-Gebäuden und markanten Manhattan-Wahrzeichen. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
+<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 09 · CONTINUOUS ROADS + TRAFFIC AI</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Überarbeitete Stadt mit durchgehenden Straßenflächen, Gehwegen, Zebrastreifen, Ampeln, KI-Verkehr, detaillierterem Asphalt und Manhattan-Wahrzeichen. Die Karte umfasst Manhattan und Hoboken.</p><p>Steige mit <b>E</b> in ein Fahrzeug ein. Lenke mit <b>A</b> und <b>D</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -43,7 +43,9 @@ function block(w,h,d,m,x,y,z,parent=scene){return mesh(new THREE.BoxGeometry(w,h
 let seed=918273;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 function canvasFacade(kind,seedN){const c=document.createElement('canvas');c.width=512;c.height=1024;const g=c.getContext('2d');const colors=kind==='loft'?['#8d8275','#a99d8d','#756f68','#b4a999']:['#53616a','#68757b','#92928a','#465660','#9a9488'];g.fillStyle=colors[seedN%colors.length];g.fillRect(0,0,512,1024);g.fillStyle='rgba(20,25,29,.28)';for(let x=0;x<512;x+=8){g.fillRect(x,0,2,1024)};const floors=kind==='loft'?18:28,cols=kind==='loft'?6:8;for(let y=14;y<1024;y+=1024/floors){g.fillStyle='rgba(30,34,36,.75)';g.fillRect(0,y-3,512,5);for(let x=10;x<512-25;x+=512/cols){const lit=rnd()>.72;g.fillStyle=lit?'#d8caa0':'#182c3a';g.fillRect(x,y+5,Math.max(20,512/cols-13),1024/floors-16);g.fillStyle='rgba(190,211,219,.28)';g.fillRect(x+3,y+8,3,1024/floors-22);g.fillStyle='rgba(8,13,16,.5)';g.fillRect(x,y+1024/floors-16,Math.max(20,512/cols-13),4)}}g.fillStyle='rgba(255,255,255,.13)';for(let i=0;i<1000;i++){g.fillRect(rnd()*512,rnd()*1024,1,1)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return new THREE.MeshStandardMaterial({map:t,roughness:.72,metalness:.12})}
 const facadeMats=Array.from({length:12},(_,i)=>canvasFacade(i%4===0?'loft':'tower',i));
-const ground=block(2600,1,1500,mat(0x737b77),-300,-.8,10);
+const ground=block(2600,1,1500,mat(0x626a67,.98),-300,-.8,10);
+function grainTexture(base,seedOffset=0){const cv=document.createElement('canvas');cv.width=cv.height=512;const cx=cv.getContext('2d');cx.fillStyle=base;cx.fillRect(0,0,512,512);let s=seedOffset+19;for(let i=0;i<18000;i++){s=(s*1664525+1013904223)>>>0;const x=s%512;s=(s*1664525+1013904223)>>>0;const y=s%512;s=(s*1664525+1013904223)>>>0;const a=.025+(s%100)/1800;cx.fillStyle=(s&1)?'rgba(255,255,255,'+a+')':'rgba(0,0,0,'+a+')';cx.fillRect(x,y,1+(s%3),1+(s%2))}const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(28,18);t.colorSpace=THREE.SRGBColorSpace;return t}
+asphalt.map=grainTexture('#292d30',3);asphalt.needsUpdate=true;concrete.map=grainTexture('#aaa79f',7);concrete.needsUpdate=true;
 // Hudson River corridor between Hoboken and Manhattan
 block(1050,.7,1500,water,-485,-.35,10);
 function road(x,z,w,d,orientation='x'){block(w,.18,d,asphalt,x,.02,z);if(orientation==='z'){for(let a=-d/2+4;a<d/2-2;a+=13)block(.14,.025,3.2,white,x,.12,z+a);for(let side of [-1,1])block(w,.13,.28,curb,x,.15,z+side*d/2)}else{for(let a=-w/2+4;a<w/2-2;a+=13)block(3.2,.025,.14,white,x+a,.12,z);for(let side of [-1,1])block(.28,.13,d,curb,x+side*w/2,.15,z)}}
@@ -59,20 +61,30 @@ async function loadOSMStreets(){
   const widths={motorway:12,trunk:11,primary:10,secondary:8,tertiary:6,residential:4.7,unclassified:4.5,service:3.2};
   for(const way of (data.elements||[]).slice(0,1800)){if(!way.geometry||way.geometry.length<2)continue;
    const width=widths[way.tags?.highway]||4.5;
-   for(let i=1;i<way.geometry.length;i++){
-    const a=geoToWorld(way.geometry[i-1].lon,way.geometry[i-1].lat),b=geoToWorld(way.geometry[i].lon,way.geometry[i].lat);
-    const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<.2)continue;
-    const angle=Math.atan2(dx,dz),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
-    const strip=block(width,.14,len,asphalt,mx,.035,mz);
-    strip.rotation.y=angle;strip.castShadow=false;strip.receiveShadow=false;
-    // Raised sidewalk ribbons on both sides make the street grid read as city blocks.
-    const sideOffset=width/2+.95;
-    for(const side of [-1,1]){
-     const sx=mx+Math.cos(angle)*sideOffset,sz=mz-Math.sin(angle)*sideOffset;
-     const walk=block(1.7,.22,len,concrete,sx,.13,sz);
-     walk.rotation.y=angle;walk.castShadow=false;walk.receiveShadow=false;
+   const pts=way.geometry.map(p=>geoToWorld(p.lon,p.lat)).filter((p,i,arr)=>i===0||Math.hypot(p.x-arr[i-1].x,p.z-arr[i-1].z)>.35);
+   if(pts.length<2)continue;
+   // Continuous indexed ribbons prevent visible gaps between OSM line segments.
+   function ribbon(points,w,y,material){
+    const verts=[],indices=[];
+    for(let i=0;i<points.length;i++){
+     const prev=points[Math.max(0,i-1)],next=points[Math.min(points.length-1,i+1)];
+     let dx=next.x-prev.x,dz=next.z-prev.z,L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;
+     const nx=dz,nz=-dx,p=points[i];
+     verts.push(p.x+nx*w/2,y,p.z+nz*w/2,p.x-nx*w/2,y,p.z-nz*w/2);
+     if(i>0){const k=(i-1)*2;indices.push(k,k+1,k+2,k+1,k+3,k+2)}
     }
-    segments++;
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();
+    const m=new THREE.Mesh(geo,material);m.material.side=THREE.DoubleSide;m.castShadow=false;m.receiveShadow=false;scene.add(m);
+   }
+   ribbon(pts,width,.035,asphalt);
+   for(const side of [-1,1]){
+    const offset=width/2+1.05,walkPts=pts.map((p,i)=>{
+     const prev=pts[Math.max(0,i-1)],next=pts[Math.min(pts.length-1,i+1)],dx=next.x-prev.x,dz=next.z-prev.z,L=Math.hypot(dx,dz)||1;
+     return {x:p.x+dz/L*offset*side,z:p.z-dx/L*offset*side};
+    });
+    ribbon(walkPts,1.9,.14,concrete);
+   }
+   segments++;
    }
   }
   document.querySelector("#zone").textContent="NYC GIS + OSM / STREET NETWORK LOADED";
@@ -80,8 +92,13 @@ async function loadOSMStreets(){
  }catch(err){console.warn("OpenStreetMap streets unavailable:",err)}
 }
 loadOSMStreets();
-// crosswalks, manhole covers, lane reflectors
-for(let z=-210;z<215;z+=56)for(let x=25;x<225;x+=27){for(let k=-4;k<=4;k++)block(1.5,.035,.7,white,x+k*1.7,.14,z+7)}
+// NYC-style zebra crossings and stop bars at regular city-block junctions.
+const junctionXs=[32,87,142,197],junctionZs=[-178,-123,-68,-13,42,97,152];
+for(const x of junctionXs)for(const z of junctionZs){
+ for(const side of [-1,1])for(let k=-5;k<=5;k++)block(.78,.035,5.8,white,x+k*1.12,.145,z+side*7.2);
+ for(const side of [-1,1])block(10,.035,.24,white,x,.15,z+side*10.6);
+ for(const sx of [-1,1])for(const sz of [-1,1]){const ramp=block(2.2,.09,2.4,mat(0x8c8a82),x+sx*7,.16,z+sz*7);ramp.rotation.y=sx*sz*.12}
+}
 for(let i=0;i<80;i++){const x=-190+rnd()*400,z=-210+rnd()*420;const cover=mesh(new THREE.CylinderGeometry(.55,.55,.05,20),steel,x,.15,z);cover.rotation.x=Math.PI/2}
 // Brooklyn/Hudson bridge-like crossing
 for(const z of [-125,105]){block(900,1.1,15,mat(0x777e7f),-485,2,z);for(const x of [-800,-170]){block(2,25,2,steel,x,13,z);block(3,1,2,steel,x,25,z)}for(let x=-900;x<-70;x+=12){const h=4+Math.abs(x+25)*.1;block(.12,h,.12,steel,x,h/2+2.5,z-5);block(.12,h,.12,steel,x,h/2+2.5,z+5)}block(900,.35,.4,white,-485,7,z-6);block(900,.35,.4,white,-485,7,z+6)}
@@ -190,12 +207,19 @@ landmarkTower(-73.9754,40.7516,'chrysler',25,25,96,5);
 for(let z=-205;z<215;z+=22){block(1.2,1.2,1.2,steel,18,.7,z);block(1.2,1.2,1.2,steel,-72,.7,z)}block(2,.4,450,curb,18,.25,0);
 // park with paths and layered foliage
 block(45,.28,105,mat(0x41664b),192,.02,25);for(let x=174;x<215;x+=8)for(let z=-22;z<73;z+=10){if(rnd()<.42)continue;const trunk=mesh(new THREE.CylinderGeometry(.12,.2,2.7,7),mat(0x514438),x+rnd()*3,1.3,z+rnd()*3);const crown=mesh(new THREE.IcosahedronGeometry(1.8+rnd()*1.5,2),mat([0x294e36,0x3c6745,0x55774a][Math.floor(rnd()*3)]),trunk.position.x,3.5,trunk.position.z);crown.castShadow=true}
-// street lamps and traffic signals
-for(let x=-190;x<220;x+=38)for(let z=-190;z<200;z+=54){block(.15,7,.15,steel,x,3.5,z);block(1.4,.13,.15,steel,x+.6,6.85,z);const lamp=mesh(new THREE.SphereGeometry(.18,8,8),new THREE.MeshBasicMaterial({color:0xffe5b3}),x+1.2,6.75,z)}
-for(let z=-190;z<200;z+=56){block(.18,4,.18,steel,22,2,z);for(let y=1;y<4;y++)mesh(new THREE.SphereGeometry(.15,8,8),new THREE.MeshBasicMaterial({color:[0xe84d3e,0xe7bd38,0x45c477][y-1]}),22.2,y,z)}
+// NYC-style street furniture and cycling traffic signals.
+const signals=[];
+for(const x of junctionXs)for(const z of junctionZs){
+ const px=x+7,pz=z+7;block(.18,5.2,.18,steel,px,2.6,pz);block(1.55,.62,.48,mat(0x171d20),px,5.05,pz);
+ const lamps=[0xff4438,0xf2bd35,0x42d66e].map((col,i)=>mesh(new THREE.SphereGeometry(.16,12,10),new THREE.MeshBasicMaterial({color:col}),px,5.05,pz+.25));
+ mesh(new THREE.BoxGeometry(.35,.65,.25),mat(0x171d20),px-.25,3.65,pz+.28);
+ const pedRed=mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xff554b}),px-.25,3.78,pz+.43);
+ signals.push({lamps,pedRed,offset:(signals.length*1.7)%8});
+}
+for(let x=-190;x<220;x+=38)for(let z=-190;z<200;z+=54){block(.15,7,.15,steel,x,3.5,z);block(1.4,.13,.15,steel,x+.6,6.85,z);mesh(new THREE.SphereGeometry(.18,8,8),new THREE.MeshBasicMaterial({color:0xffe5b3}),x+1.2,6.75,z)}
 // Vehicle meshes: detailed silhouette, windows, bumpers, wheels and lights
 const vehicles=[];function makeCar(x,z,color,heading=0,traffic=true){const g=new THREE.Group(),paint=mat(color,.28,.62),win=mat(0x263e4b,.16,.62);block(3.25,.78,6,paint,0,.8,0,g);block(2.7,.8,2.9,win,0,1.55,-.22,g);block(3.1,.16,5.7,mat(0x202426,.5,.5),0,.36,0,g);for(const xx of [-1.6,1.6])for(const zz of [-2,2]){const tire=mesh(new THREE.CylinderGeometry(.43,.43,.27,20),rubber,xx,.42,zz,g);tire.rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(.22,.22,.29,16),steel,xx,.42,zz,g).rotation.z=Math.PI/2}for(const xx of [-1.05,1.05]){block(.6,.2,.1,mat(0xf6e5bb,.2),xx,1.03,3.02,g);block(.6,.2,.1,mat(0xe74736,.2),xx,1.03,-3.02,g)}block(3.3,.16,.16,steel,0,.55,3.03,g);block(3.3,.16,.16,steel,0,.55,-3.03,g);g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);const c={g,heading,speed:traffic?5+rnd()*6:0,traffic};vehicles.push(c);return c}
-for(let i=0;i<38;i++){const x=i%3===0?-1120+rnd()*180:90+rnd()*300;makeCar(x,-210+rnd()*420,[0xc5c8c8,0x20272c,0x983b32,0x244d75,0xd4b33f,0xe4e1d7][i%6],i%3===0?Math.PI:0,true)}
+for(let i=0;i<42;i++){const horizontal=i%3===0,lane=horizontal?[-145,-90,-35,20,75,130][i%6]:[45,100,155,210][i%4];const x=horizontal?-80+rnd()*310:lane+(i%2?1.6:-1.6),z=horizontal?lane+(i%2?1.6:-1.6):-205+rnd()*410;const heading=horizontal?(i%2?Math.PI/2:-Math.PI/2):(i%2?0:Math.PI);makeCar(x,z,[0xc5c8c8,0x20272c,0x983b32,0x244d75,0xd4b33f,0xe4e1d7][i%6],heading,true)}
 // player
 const player=new THREE.Group(),skin=mat(0xb98565),jacket=mat(0x263c48),trousers=mat(0x22272b);mesh(new THREE.CapsuleGeometry(.4,.8,5,10),jacket,0,1.28,0,player);mesh(new THREE.SphereGeometry(.29,16,12),skin,0,2.12,0,player);const legs=[];for(const x of [-.2,.2])legs.push(mesh(new THREE.CapsuleGeometry(.14,.7,4,8),trousers,x,.45,0,player));scene.add(player);player.position.set(125,0,10);
 let active=null,heading=0,pitch=.12,first=false,keys={},locked=false,walk=0;
@@ -228,12 +252,12 @@ function sync(){document.querySelector('#mode').textContent=first?'FIRST PERSON'
 addEventListener('keydown',e=>{if(e.repeat)return;keys[e.code]=true;if(e.code==='KeyG'){googleView.style.display==='block'?(googleView.style.display='none'):openGoogleCity()}if(e.code==='KeyE')toggleCar();if(e.code==='KeyV'){first=!first;sync()}});addEventListener('keyup',e=>keys[e.code]=false);
 renderer.domElement.addEventListener('click',()=>{if(!document.pointerLockElement)renderer.domElement.requestPointerLock()});document.querySelector('#enter').onclick=()=>{document.querySelector('#start').style.display='none';renderer.domElement.requestPointerLock()};document.addEventListener('pointerlockchange',()=>locked=!!document.pointerLockElement);document.addEventListener('mousemove',e=>{if(locked){heading-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch+e.movementY*.0018,-.25,.6)}});
 function update(dt){const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
-if(active){active.speed+=(f*(keys.ShiftLeft?31:21)-active.speed*1.45)*dt;if(keys.Space)active.speed*=Math.max(0,1-5*dt);active.speed=THREE.MathUtils.clamp(active.speed,-16,48);active.heading+=((keys.KeyD?1:0)-(keys.KeyA?1:0))*dt*(.65+Math.min(Math.abs(active.speed)/24,1.2))*Math.sign(active.speed||1);active.g.rotation.y=active.heading;active.g.position.x-=Math.sin(active.heading)*active.speed*dt;active.g.position.z-=Math.cos(active.heading)*active.speed*dt;player.position.copy(active.g.position);heading=active.heading}
+if(active){active.speed+=(f*(keys.ShiftLeft?31:21)-active.speed*1.45)*dt;if(keys.Space)active.speed*=Math.max(0,1-5*dt);active.speed=THREE.MathUtils.clamp(active.speed,-16,48);const steer=(keys.KeyD?1:0)-(keys.KeyA?1:0);active.heading+=steer*dt*(.95+Math.min(Math.abs(active.speed)/22,1.45))*Math.sign(active.speed||1);active.g.rotation.y=active.heading;active.g.position.x-=Math.sin(active.heading)*active.speed*dt;active.g.position.z-=Math.cos(active.heading)*active.speed*dt;player.position.copy(active.g.position);heading=active.heading}
 else{const v=keys.ShiftLeft?9.5:4.5;player.position.x+=(-Math.sin(heading)*f+Math.cos(heading)*s)*v*dt;player.position.z+=(-Math.cos(heading)*f-Math.sin(heading)*s)*v*dt;player.rotation.y=heading;walk+=dt*9;legs[0].rotation.x=Math.sin(walk)*.4*(f||s?1:0);legs[1].rotation.x=-Math.sin(walk)*.4*(f||s?1:0)}
-for(const c of vehicles){if(!c.traffic)continue;c.g.position.z-=Math.cos(c.heading)*c.speed*dt;if(c.heading===0&&c.g.position.z<-225)c.g.position.z=225;if(c.heading===Math.PI&&c.g.position.z>225)c.g.position.z=-225}
+for(const c of vehicles){if(!c.traffic)continue;const phase=(tClock+c.g.position.x*.012+c.g.position.z*.009)%18,nearJunction=Math.abs((c.heading===0||c.heading===Math.PI?c.g.position.z:c.g.position.x)%55)<8,red=nearJunction&&phase>0&&phase<5.5,cruise=red?0:c.speed;c.g.position.x-=Math.sin(c.heading)*cruise*dt;c.g.position.z-=Math.cos(c.heading)*cruise*dt;if(c.g.position.z<-225)c.g.position.z=225;if(c.g.position.z>225)c.g.position.z=-225;if(c.g.position.x<-245)c.g.position.x=245;if(c.g.position.x>245)c.g.position.x=-245}
 const target=player.position.clone().add(new THREE.Vector3(0,1.45,0));let desired;if(first){desired=target.clone().add(new THREE.Vector3(0,active?1.0:.25,0));camera.position.lerp(desired,1-Math.exp(-15*dt));camera.lookAt(target.clone().add(new THREE.Vector3(-Math.sin(heading)*20,Math.sin(pitch)*20,-Math.cos(heading)*20)))}else{const dist=active?13:8;desired=new THREE.Vector3(target.x+Math.sin(heading)*dist*Math.cos(pitch),target.y+3+dist*Math.sin(pitch),target.z+Math.cos(heading)*dist*Math.cos(pitch));camera.position.lerp(desired,1-Math.exp(-5*dt));camera.lookAt(target)}
 const x=player.position.x,z=player.position.z;document.querySelector('#district').textContent=x<-850?'HOBOKEN WATERFRONT':x<0?'HUDSON RIVER':'MIDTOWN MANHATTAN';document.querySelector('#position').textContent=(40.7549-z*.0007).toFixed(4)+'° N · '+(73.9840+x*.0008).toFixed(4)+'° W';document.querySelector('#speed').textContent=active?Math.round(Math.abs(active.speed)*3.6)+' KM/H':'ON FOOT';document.querySelector('#vehicle').textContent=active?'SEDAN / '+Math.round(Math.abs(active.speed)*3.6)+' KM/H':'NONE'}
-let last=performance.now();function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-last)/1000);last=t;update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
+let last=performance.now(),tClock=0;function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-last)/1000);last=t;tClock+=dt;for(const sig of signals){const phase=(tClock+sig.offset)%8,red=phase<4.2,amber=phase>=4.2&&phase<5.2,green=phase>=5.2;sig.lamps[0].material.color.setHex(red?0xff4438:0x321817);sig.lamps[1].material.color.setHex(amber?0xf2bd35:0x30291a);sig.lamps[2].material.color.setHex(green?0x42d66e:0x172b20);sig.pedRed.material.color.setHex(green?0x333333:0xff554b)}update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
 </body></html>
