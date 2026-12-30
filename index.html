@@ -23,19 +23,19 @@
 <div id="hud">
  <div class="mast"><strong>NEW YORK<br>AFTER HOURS</strong><span>MANHATTAN / HOBOKEN — OPEN CITY</span></div>
  <div class="coords"><b id="district">MIDTOWN MANHATTAN</b><br><span id="position">40.7549° N · 73.9840° W</span><br><span id="speed">ON FOOT</span></div>
- <div class="panel"><b id="zone">CITY STATUS / LIVE</b><br>MODE <span id="mode">THIRD PERSON</span><br>VEHICLE <span id="vehicle">NONE</span></div>
+ <div class="panel"><b id="zone">CITY STATUS / BUILD 06</b><br>MODE <span id="mode">THIRD PERSON</span><br>VEHICLE <span id="vehicle">NONE</span></div>
  <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>SPACE — BRAKE<br>G — GOOGLE 3D CITY VIEW</div>
  <div id="cross"></div><div id="tip">CLICK TO CAPTURE MOUSE · ESC TO RELEASE</div>
 </div>
-<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 04</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Erweiterte New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen und zusätzlichen Hoboken-Gebäuden. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
+<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 06 · PERFORMANCE UPDATE</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Erweiterte New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen und zusätzlichen Hoboken-Gebäuden. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9caeb5);scene.fog=new THREE.Fog(0x9caeb5,.00125);
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,2200);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xdce9f0,0x44454a,2.0));
-const sun=new THREE.DirectionalLight(0xffe0b7,3.0);sun.position.set(-100,170,85);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-260,right:260,top:260,bottom:-260,near:1,far:500});sun.shadow.bias=-.0002;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe0b7,3.0);sun.position.set(-100,170,85);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-260,right:260,top:260,bottom:-260,near:1,far:500});sun.shadow.bias=-.0002;scene.add(sun);
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const asphalt=mat(0x252a2d,.98),curb=mat(0x9a9992),concrete=mat(0xaaa79f),water=mat(0x24566a,.18,.55),steel=mat(0x4c5559,.55,.65),rubber=mat(0x111416),yellow=mat(0xe4b52f,.45),white=mat(0xe5e1d4);
 function mesh(geo,material,x,y,z,parent=scene){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
@@ -57,13 +57,13 @@ async function loadOSMStreets(){
   if(!res.ok)throw new Error("Overpass HTTP "+res.status);
   const data=await res.json();let segments=0;
   const widths={motorway:12,trunk:11,primary:10,secondary:8,tertiary:6,residential:4.7,unclassified:4.5,service:3.2};
-  for(const way of data.elements||[]){if(!way.geometry||way.geometry.length<2)continue;
+  for(const way of (data.elements||[]).slice(0,1800)){if(!way.geometry||way.geometry.length<2)continue;
    const width=widths[way.tags?.highway]||4.5;
    for(let i=1;i<way.geometry.length;i++){
     const a=geoToWorld(way.geometry[i-1].lon,way.geometry[i-1].lat),b=geoToWorld(way.geometry[i].lon,way.geometry[i].lat);
     const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<.2)continue;
     const strip=block(width,.14,len,asphalt,(a.x+b.x)/2,.035,(a.z+b.z)/2);
-    strip.rotation.y=Math.atan2(dx,dz);segments++;
+    strip.rotation.y=Math.atan2(dx,dz);strip.castShadow=false;strip.receiveShadow=false;segments++;
    }
   }
   document.querySelector("#zone").textContent="NYC GIS + OSM / STREET NETWORK LOADED";
@@ -93,20 +93,20 @@ function addOfficialFootprint(poly,heightFeet,idx){
  const geom=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,curveSegments:1});
  geom.rotateX(-Math.PI/2);
  const facade=facadeMats[idx%facadeMats.length],roof=mat(idx%3===0?0x51575a:0x696b68,.92);
- const b=new THREE.Mesh(geom,[facade,roof]);b.castShadow=true;b.receiveShadow=true;officialCity.add(b);
+ const b=new THREE.Mesh(geom,[facade,roof]);b.castShadow=false;b.receiveShadow=false;officialCity.add(b);
 }
 async function loadOfficialNYC(){
  const where="within_box(the_geom,40.780,-74.045,40.730,-73.965)";
- const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"12000"});
+ const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"3200"});
  try{
   const res=await fetch("https://data.cityofnewyork.us/resource/5zhs-2jue.json?"+params.toString(),{headers:{Accept:"application/json"}});
   if(!res.ok)throw new Error("NYC Open Data HTTP "+res.status);
   const rows=await res.json();let count=0;
-  for(let i=0;i<rows.length;i++){const g=rows[i].the_geom;if(!g?.coordinates)continue;
+  for(let i=0;i<Math.min(rows.length,3200);i++){const g=rows[i].the_geom;if(!g?.coordinates)continue;
    const polygons=g.type==="Polygon"?[g.coordinates]:g.coordinates;
    for(const p of polygons){addOfficialFootprint(p,rows[i].height_roof,i);count++}
   }
-  document.querySelector("#zone").textContent="NYC OPEN DATA / "+count+" BUILDING FOOTPRINTS";
+  document.querySelector("#zone").textContent="NYC OPEN DATA / "+count+" BUILDINGS · OPTIMIZED";
   document.querySelector("#zone").style.color="#d8ff3e";
   console.info("NYC Open Data: loaded",count,"building footprints");
  }catch(err){
@@ -135,9 +135,9 @@ async function loadHobokenBuildings(){
    const h=THREE.MathUtils.clamp(parsedHeight?parsedHeight:levels*3.15,5,95);
    const geo=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false});geo.rotateX(-Math.PI/2);
    const b=new THREE.Mesh(geo,[facadeMats[count%facadeMats.length],mat(0x555b59,.9)]);
-   b.castShadow=true;b.receiveShadow=true;officialCity.add(b);count++;
+   b.castShadow=false;b.receiveShadow=false;officialCity.add(b);count++;
   }
-  document.querySelector("#zone").textContent="NYC + HOBOKEN / "+count+" HOBOKEN BUILDINGS";
+  document.querySelector("#zone").textContent="NYC + HOBOKEN / "+count+" HOBOKEN BUILDINGS · OPTIMIZED";
   console.info("OSM Hoboken: loaded",count,"building footprints");
  }catch(err){console.warn("Hoboken buildings unavailable:",err)}
 }
@@ -183,7 +183,7 @@ document.querySelector('#google-close').addEventListener('click',()=>{googleView
 function nearest(){let found=null,dist=9;for(const c of vehicles){const d=c.g.position.distanceTo(player.position);if(d<dist){found=c;dist=d}}return found}
 function toggleCar(){if(active){player.position.copy(active.g.position);player.position.x+=4;active=null}else{active=nearest()}sync()}
 function sync(){document.querySelector('#mode').textContent=first?'FIRST PERSON':'THIRD PERSON';document.querySelector('#vehicle').textContent=active?'SEDAN / '+Math.round(Math.abs(active.speed)*3.6)+' KM/H':'ON FOOT'}
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyG'){googleView.style.display==='block'?(googleView.style.display='none'):openGoogleCity()}if(e.code==='KeyE')toggleCar();if(e.code==='KeyV'){first=!first;sync()}});addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('keydown',e=>{if(e.repeat)return;keys[e.code]=true;if(e.code==='KeyG'){googleView.style.display==='block'?(googleView.style.display='none'):openGoogleCity()}if(e.code==='KeyE')toggleCar();if(e.code==='KeyV'){first=!first;sync()}});addEventListener('keyup',e=>keys[e.code]=false);
 renderer.domElement.addEventListener('click',()=>{if(!document.pointerLockElement)renderer.domElement.requestPointerLock()});document.querySelector('#enter').onclick=()=>{document.querySelector('#start').style.display='none';renderer.domElement.requestPointerLock()};document.addEventListener('pointerlockchange',()=>locked=!!document.pointerLockElement);document.addEventListener('mousemove',e=>{if(locked){heading-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch+e.movementY*.0018,-.25,.6)}});
 function update(dt){const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
 if(active){active.speed+=(f*(keys.ShiftLeft?31:21)-active.speed*1.45)*dt;if(keys.Space)active.speed*=Math.max(0,1-5*dt);active.speed=THREE.MathUtils.clamp(active.speed,-16,48);active.heading+=((keys.KeyD?1:0)-(keys.KeyA?1:0))*dt*(.65+Math.min(Math.abs(active.speed)/24,1.2))*Math.sign(active.speed||1);active.g.rotation.y=active.heading;active.g.position.x-=Math.sin(active.heading)*active.speed*dt;active.g.position.z-=Math.cos(active.heading)*active.speed*dt;player.position.copy(active.g.position);heading=active.heading}
