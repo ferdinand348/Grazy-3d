@@ -86,7 +86,9 @@ const NYC_CENTER={lon:-73.985,lat:40.755};
 function geoToWorld(lon,lat){return {x:125+(lon-NYC_CENTER.lon)*28000,z:10+(NYC_CENTER.lat-lat)*37000}}
 function addOfficialFootprint(poly,heightFeet,idx){
  const ring=poly?.[0]; if(!ring||ring.length<4)return;
- const pts=ring.map(([lon,lat])=>geoToWorld(lon,lat));
+ const stride=Math.max(1,Math.ceil(ring.length/90));
+ const simplified=ring.filter((_,i)=>i===0||i===ring.length-1||i%stride===0);
+ const pts=simplified.map(([lon,lat])=>geoToWorld(lon,lat));
  const shape=new THREE.Shape();shape.moveTo(pts[0].x,-pts[0].z);
  for(let i=1;i<pts.length;i++)shape.lineTo(pts[i].x,-pts[i].z);shape.closePath();
  const feet=Number(heightFeet)||55;const h=THREE.MathUtils.clamp(feet*.1016,3.5,145);
@@ -122,11 +124,13 @@ async function loadHobokenBuildings(){
   const res=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q)});
   if(!res.ok)throw new Error("Overpass buildings HTTP "+res.status);
   const data=await res.json();let count=0;
-  for(const el of data.elements||[]){
+  for(const el of (data.elements||[]).slice(0,1800)){
    if(!el.geometry||el.geometry.length<4)continue;
    const coords=el.geometry,meanLon=coords.reduce((n,p)=>n+p.lon,0)/coords.length;
    if(meanLon>-74.005)continue;
-   const pts=coords.map(p=>geoToWorld(p.lon,p.lat));
+   const stride=Math.max(1,Math.ceil(coords.length/90));
+   const simplified=coords.filter((_,i)=>i===0||i===coords.length-1||i%stride===0);
+   const pts=simplified.map(p=>geoToWorld(p.lon,p.lat));
    const shape=new THREE.Shape();shape.moveTo(pts[0].x,-pts[0].z);
    for(let i=1;i<pts.length;i++)shape.lineTo(pts[i].x,-pts[i].z);
    shape.closePath();
