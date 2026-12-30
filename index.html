@@ -1,103 +1,62 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111310">
-  <meta name="description" content="Grazy3D – besondere Fidget Toys, Gadgets und Deko aus dem 3D-Druck. Entdecke Designs, die Spaß machen.">
-  <title>Grazy3D — Fidget it. Feel good.</title>
-  <link rel="stylesheet" href="style.css?v=1">
-  <script src="script.js?v=1" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New York Streets — 3D Open World</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:Inter,Arial,sans-serif}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.brand{position:absolute;top:22px;left:25px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 12px #000}.brand small{display:block;color:#a8d7e8;font-size:10px;letter-spacing:3px;margin-top:5px}.panel{position:absolute;left:24px;bottom:24px;background:#08121bd9;border:1px solid #ffffff24;border-radius:12px;padding:13px 16px;backdrop-filter:blur(12px);font-size:12px;line-height:1.7;max-width:290px}.panel b{color:#8ed6f0}.right{left:auto;right:24px;bottom:24px;text-align:right}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#8ed6f022;color:#9be2ff;margin-top:5px}#location{font-size:15px;font-weight:800}#crosshair{position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);opacity:.65}#start{pointer-events:auto;position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#06111ddd,#0b2233aa),radial-gradient(ellipse at 70% 40%,#4a8090,#0a1420);z-index:5}#start .card{width:min(520px,calc(100% - 36px));padding:34px;border:1px solid #ffffff30;border-radius:18px;background:#07131de8;box-shadow:0 25px 90px #0008}h1{font-size:clamp(35px,7vw,62px);line-height:.95;letter-spacing:-3px;margin:12px 0}#start p{color:#b6c8d2;line-height:1.6;font-size:14px}button{border:0;border-radius:8px;padding:14px 20px;background:#a5e5f6;color:#07131d;font-weight:900;cursor:pointer;margin-top:14px}#hint{position:absolute;top:22px;right:24px;color:#d4e4eb;font-size:11px;text-shadow:0 2px 8px #000}@media(max-width:600px){.panel{left:10px;bottom:10px;font-size:10px}.right{left:auto;right:10px}.brand{top:12px;left:12px}#hint{top:65px;left:12px;right:auto}}
+</style>
 </head>
 <body>
-  <div class="announcement">DESIGNED TO PLAY WITH <span>✳</span> 3D GEDRUCKT MIT LIEBE ZUM DETAIL</div>
-  <header class="site-header">
-    <a class="brand" href="#start" aria-label="Grazy3D Startseite"><span class="brand-mark">G</span><span>GRAZY<span class="brand-lime">3D</span></span></a>
-    <nav class="main-nav" aria-label="Hauptnavigation">
-      <a href="#shop">Shop</a><a href="#story">Über uns</a><a href="#custom">Deine Idee</a><a href="#kontakt">Kontakt</a>
-    </nav>
-    <button class="cart-trigger" id="open-cart" aria-label="Warenkorb öffnen">Warenkorb <span id="cart-count">0</span></button>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Menü öffnen">☰</button>
-  </header>
-
-  <main>
-    <section class="hero" id="start">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> DER GRAZY SHOP</p>
-        <h1>Fidget it.<br><em>Feel good.</em></h1>
-        <p class="hero-text">Von kleinen Nervenkitzlern bis zu besonderen 3D-gedruckten Designs – finde deinen neuen Lieblingsbegleiter.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#shop">Shop entdecken <span>↘</span></a><a class="text-link" href="#custom">Eigene Idee anfragen <span>↗</span></a></div>
-      </div>
-      <div class="hero-art" aria-label="Abstrakte 3D-Druck Formen">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-shape shape-ring"></div><div class="hero-shape shape-cube"></div><div class="hero-shape shape-spring"></div>
-        <span class="art-caption">MADE TO<br>MAKE YOU SMILE.</span><span class="art-star">✳</span>
-      </div>
-      <div class="hero-bottom"><span>01 / GRAZY3D</span><span>SMALL OBJECTS. BIG JOY.</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-
-    <div class="ticker"><div>3D GEDRUCKT <b>✳</b> BESONDERE DESIGNS <b>✳</b> DEINE IDEE, DEIN PRINT <b>✳</b> 3D GEDRUCKT <b>✳</b> BESONDERE DESIGNS <b>✳</b> DEINE IDEE, DEIN PRINT <b>✳</b></div></div>
-
-    <section class="shop-section section-wrap" id="shop">
-      <div class="section-heading"><div><p class="eyebrow">FINDE DEINEN FAVORITEN</p><h2>Der Shop<span>.</span></h2></div><p class="section-note">Kleine Dinge, die den Alltag<br>ein bisschen besser machen.</p></div>
-      <div class="shop-tools">
-        <div class="filters" role="group" aria-label="Produkte filtern">
-          <button class="filter active" data-filter="all">Alles</button><button class="filter" data-filter="clicker">Clicker</button><button class="filter" data-filter="slider">Slider</button><button class="filter" data-filter="cube">Cubes</button><button class="filter" data-filter="flexi">Flexi Toys</button><button class="filter" data-filter="deko">Deko & mehr</button>
-        </div>
-        <label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Produkte suchen …" aria-label="Produkte suchen"></label>
-      </div>
-      <div class="product-grid" id="product-grid">
-        <article class="product-card" data-category="clicker" data-name="Click Cube">
-          <button class="product-visual visual-click" data-add="click-cube" aria-label="Click Cube in den Warenkorb legen"><span class="visual-halo"></span><span class="click-cube"><i></i></span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>CLICKER</span><span>01</span></div><div class="product-bottom"><div><h3>Click Cube</h3><p>Kompakter Klick-Spaß für zwischendurch.</p></div><strong>6,90 €</strong></div>
-        </article>
-        <article class="product-card" data-category="clicker" data-name="Gear Clicker">
-          <button class="product-visual visual-gear" data-add="gear-clicker" aria-label="Gear Clicker in den Warenkorb legen"><span class="visual-halo"></span><span class="gear"><i></i></span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>CLICKER</span><span>02</span></div><div class="product-bottom"><div><h3>Gear Clicker</h3><p>Drehbare Zahnräder mit satisfying feel.</p></div><strong>8,50 €</strong></div>
-        </article>
-        <article class="product-card" data-category="slider" data-name="Magnet Slider">
-          <button class="product-visual visual-slider" data-add="magnet-slider" aria-label="Magnet Slider in den Warenkorb legen"><span class="visual-halo"></span><span class="slider-object"><i></i><b></b></span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>SLIDER</span><span>03</span></div><div class="product-bottom"><div><h3>Magnet Slider</h3><p>Gleiten, klicken, wiederholen.</p></div><strong>9,90 €</strong></div>
-        </article>
-        <article class="product-card" data-category="slider" data-name="Haptic Slider">
-          <button class="product-visual visual-haptic" data-add="haptic-slider" aria-label="Haptic Slider in den Warenkorb legen"><span class="visual-halo"></span><span class="haptic"><i></i><i></i><i></i><i></i></span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>SLIDER</span><span>04</span></div><div class="product-bottom"><div><h3>Haptic Slider</h3><p>Vier Regler, viele kleine Klicks.</p></div><strong>11,90 €</strong></div>
-        </article>
-        <article class="product-card" data-category="cube" data-name="Infinity Cube">
-          <button class="product-visual visual-infinity" data-add="infinity-cube" aria-label="Infinity Cube in den Warenkorb legen"><span class="visual-halo"></span><span class="infinity-cube"><i></i><i></i><i></i><i></i></span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>CUBE</span><span>05</span></div><div class="product-bottom"><div><h3>Infinity Cube</h3><p>Klappen ohne Ende.</p></div><strong>7,90 €</strong></div>
-        </article>
-        <article class="product-card" data-category="flexi" data-name="Flexi Dragon">
-          <button class="product-visual visual-dragon" data-add="flexi-dragon" aria-label="Flexi Dragon in den Warenkorb legen"><span class="visual-halo"></span><span class="dragon">〰</span><span class="dragon-eye">●</span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>FLEXI TOY</span><span>06</span></div><div class="product-bottom"><div><h3>Flexi Dragon</h3><p>Beweglicher Begleiter mit Charakter.</p></div><strong>12,90 €</strong></div>
-        </article>
-        <article class="product-card" data-category="flexi" data-name="Flexi Octopus">
-          <button class="product-visual visual-octo" data-add="flexi-octopus" aria-label="Flexi Octopus in den Warenkorb legen"><span class="visual-halo"></span><span class="octopus">✳</span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>FLEXI TOY</span><span>07</span></div><div class="product-bottom"><div><h3>Flexi Octopus</h3><p>Kleiner Oktopus, große Laune.</p></div><strong>10,90 €</strong></div>
-        </article>
-        <article class="product-card" data-category="deko" data-name="Moon Lamp">
-          <button class="product-visual visual-moon" data-add="moon-lamp" aria-label="Moon Lamp in den Warenkorb legen"><span class="visual-halo"></span><span class="moon"></span><span class="quick-add">+ Hinzufügen</span></button>
-          <div class="product-meta"><span>DEKO</span><span>08</span></div><div class="product-bottom"><div><h3>Moon Lamp</h3><p>Stimmungsvolles Licht für deinen Space.</p></div><strong>24,90 €</strong></div>
-        </article>
-      </div>
-      <p class="empty-state" id="empty-state" hidden>Keine passenden Produkte gefunden. Versuch einen anderen Suchbegriff.</p>
-      <p class="price-note">Alle Preise sind zunächst Beispielpreise und müssen vor dem Verkauf bestätigt werden. Versandkosten werden vor einer verbindlichen Bestellung individuell mitgeteilt.</p>
-    </section>
-
-    <section class="manifesto" id="story"><div class="manifesto-mark">G<span>✳</span></div><div><p class="eyebrow">WIR SIND GRAZY3D</p><h2>Mehr als Plastik.<br><em>Ein gutes Gefühl.</em></h2><p>Wir lieben clevere Ideen, angenehme Haptik und Dinge, die man einfach gern in die Hand nimmt. Bei Grazy3D werden aus digitalen Designs greifbare kleine Begleiter – Schicht für Schicht im 3D-Druck gefertigt.</p><a class="text-link" href="#shop">Entdecke den Shop ↗</a></div><div class="manifesto-side">IDEAS<br>INTO<br>OBJECTS.</div></section>
-
-    <section class="custom-section section-wrap" id="custom"><div class="custom-copy"><p class="eyebrow">DU HAST EINE IDEE?</p><h2>Dein Kopf.<br><em>Dein Design.</em></h2><p>Du suchst eine bestimmte Farbe, ein individuelles Teil oder möchtest eine eigene Idee drucken lassen? Erzähl uns davon – wir schauen, was möglich ist.</p></div>
-      <form class="custom-form" id="custom-form"><label>Dein Name<input name="name" required placeholder="Wie heißt du?"></label><label>Deine E-Mail<input type="email" name="email" required placeholder="name@beispiel.de"></label><label>Was schwebt dir vor?<textarea name="idea" rows="4" required placeholder="Beschreibe kurz deine Idee …"></textarea></label><button class="button button-lime" type="submit">Anfrage vorbereiten <span>↗</span></button><small>Es öffnet sich dein E-Mail-Programm. Noch wird nichts automatisch versendet.</small></form>
-    </section>
-
-    <section class="contact-strip" id="kontakt"><div><p class="eyebrow">FRAGEN? IDEEN? LUST AUF GRAZY?</p><h2>Say hello<span>.</span></h2></div><a href="mailto:ferdinand_Reisnecker@icloud.com">ferdinand_Reisnecker@icloud.com ↗</a></section>
-  </main>
-  <footer class="footer"><a class="brand" href="#start"><span class="brand-mark">G</span><span>GRAZY<span class="brand-lime">3D</span></span></a><span>© <span id="year"></span> GRAZY3D · MADE TO MAKE YOU SMILE.</span><div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
-
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Warenkorb" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">DEINE AUSWAHL</p><h2>Warenkorb<span>.</span></h2></div><button id="close-cart" class="close-button" aria-label="Warenkorb schließen">×</button></div><div id="cart-items" class="cart-items"><p class="cart-empty">Dein Warenkorb ist noch leer.</p></div><div class="cart-footer"><div class="total-line"><span>Zwischensumme</span><strong id="cart-total">0,00 €</strong></div><p>Versandkosten werden vor der Bestellung abgestimmt.</p><button id="checkout-button" class="button button-lime full-width" disabled>Zur Bestellung <span>↗</span></button></div></aside>
-
-  <dialog class="checkout-dialog" id="checkout-dialog"><form id="checkout-form"><div class="dialog-head"><div><p class="eyebrow">FAST GESCHAFFT</p><h2>Deine Bestellung<span>.</span></h2></div><button type="button" class="close-button" id="close-checkout" aria-label="Schließen">×</button></div><p class="dialog-intro">Trage deine Kontaktdaten und Lieferadresse ein. Danach wird eine Bestellanfrage in deinem E-Mail-Programm vorbereitet. Die Bestellung ist erst nach persönlicher Bestätigung verbindlich.</p><div class="form-grid"><label>Vor- und Nachname<input name="customer" required autocomplete="name"></label><label>E-Mail<input type="email" name="email" required autocomplete="email"></label><label class="span-two">Straße und Hausnummer<input name="street" required autocomplete="street-address"></label><label>PLZ<input name="zip" required autocomplete="postal-code"></label><label>Ort<input name="city" required autocomplete="address-level2"></label></div><label class="payment-label">Vorgesehene Zahlungsart<select name="payment"><option>Überweisung (nach Bestätigung)</option></select></label><label class="consent"><input type="checkbox" required> Ich bitte um eine Bestellbestätigung per E-Mail und habe die Datenschutzhinweise gelesen.</label><button class="button button-lime full-width" type="submit">Bestellanfrage per E-Mail öffnen ↗</button><p class="fine-print">Noch keine Online-Zahlung: Bankdaten und Zahlungsaufforderung erhältst du nach Prüfung deiner Anfrage.</p></form></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+<div id="hud"><div class="brand">NEW YORK STREETS<small>MANHATTAN × HOBOKEN · OPEN WORLD</small></div><div id="hint">WASD bewegen · Maus umsehen · Shift sprinten · E Auto</div><div id="crosshair"></div><div class="panel"><div id="location">MANHATTAN</div><div id="coords">Erkunde die Stadt</div><div class="pill" id="mode">Zu Fuß</div></div><div class="panel right"><b>STEUERUNG</b><br>W A S D · Bewegen / Fahren<br>Maus · Kamera drehen<br>Shift · Sprint / Beschleunigen<br>E · Ein-/Aussteigen</div></div>
+<div id="start"><div class="card"><div style="color:#9be2ff;font-size:11px;letter-spacing:3px;font-weight:900">OPEN-WORLD PROTOTYP</div><h1>NEW YORK<br><span style="color:#9be2ff">STREETS.</span></h1><p>Eine erste 3D-Erkundung von Manhattan und Hoboken. Fahre durch Straßenschluchten, überquere den Hudson und entdecke beide Ufer.</p><p><b>WASD</b> bewegen · <b>Maus</b> umsehen · <b>Shift</b> sprinten · <b>E</b> Auto nutzen</p><button id="play">STADT BETRETEN</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb7c8);scene.fog=new THREE.Fog(0x9bb7c8,180,620);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,1200);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdcecff,0x59616a,2.0));const sun=new THREE.DirectionalLight(0xffedcf,3.2);sun.position.set(-100,180,90);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-230;sun.shadow.camera.right=230;sun.shadow.camera.top=230;sun.shadow.camera.bottom=-230;scene.add(sun);
+const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const asphalt=mat(0x252b30),sidewalk=mat(0x777b7b),concrete=mat(0xa6a7a2),glass=mat(0x527080,.24,.55),water=mat(0x24617b,.22,.35),white=mat(0xe4e1d7),yellow=mat(0xe5b63f),dark=mat(0x172027);
+function box(w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+const ground=box(520,1,440,mat(0x9a9b91),0,-.7,0);
+box(80,1.2,430,water,-24,-.25,0);
+function road(x,z,w,d){box(w,.18,d,asphalt,x,.0,z);for(let a=-d/2+5;a<d/2-2;a+=13)box(.18,.025,3.2,white,x,.105,z+a);for(let a=-w/2+5;a<w/2-2;a+=13)box(3.2,.025,.18,white,x+a,.105,z)}
+// Manhattan grid east of river and Hoboken west of river
+for(let x=28;x<215;x+=26){road(x,0,13,420);box(2,.25,420,sidewalk,x-8,.1,0);box(2,.25,420,sidewalk,x+8,.1,0)}
+for(let z=-200;z<210;z+=27){road(125,z,190,13);box(190,.25,2,sidewalk,125,.1,z-8);box(190,.25,2,sidewalk,125,.1,z+8)}
+for(let x=-205;x<-62;x+=24){road(x,0,12,420);box(1.7,.25,420,sidewalk,x-7,.1,0);box(1.7,.25,420,sidewalk,x+7,.1,0)}
+for(let z=-200;z<210;z+=25){road(-135,z,145,12)}
+// bridges crossing Hudson
+for(const z of [-115,95]){box(100,1.1,13,mat(0x777d80),-24,2,z);for(let x=-72;x<27;x+=8)box(.7,8,.7,mat(0x555d62),x,5.5,z-5);box(100,.5,.5,white,-24,7,z-5);box(100,.5,.5,white,-24,7,z+5)}
+// building blocks
+let seed=83;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function building(x,z,w,d,h,kind){const palette=kind==='hob'?[0xb5aa98,0x8c9697,0xc0b8a8,0x7c8587]:[0x5d6e7c,0x89969b,0x777f89,0xb0aaa0,0x4d6273];const base=mat(palette[Math.floor(rand()*palette.length)]);box(w,h,d,base,x,h/2,z);const floors=Math.max(2,Math.floor(h/3.2));for(let f=0;f<floors;f++){const yy=2+f*3.1;if(yy>h-1)break;for(let s=-1;s<=1;s+=2){const win=box(w*.72,.95,.07,glass,x,yy,z+s*(d/2+.045));win.castShadow=false}}if(h>34){box(w+1,1,d+1,mat(0x555b60),x,h+.5,z);if(rand()>.5)box(w*.18,5,d*.18,dark,x,h+3,z)}}
+for(let x=42;x<213;x+=26)for(let z=-190;z<195;z+=27){if(rand()<.13)continue;const h=22+rand()*105;building(x+(rand()-.5)*5,z+(rand()-.5)*5,10+rand()*8,10+rand()*9,h,'man')}
+for(let x=-196;x<-70;x+=24)for(let z=-190;z<195;z+=25){if(rand()<.2)continue;building(x,z,11+rand()*7,11+rand()*7,10+rand()*26,'hob')}
+// landmark towers and central park
+for(const [x,z,h,w] of [[120,-25,155,17],[165,42,120,14],[75,120,95,16],[142,-145,110,15]]){building(x,z,w,w,h,'man')}
+const park=box(40,.3,95,mat(0x426e4e),190,.05,30);for(let i=0;i<80;i++){const x=173+rand()*34,z=-15+rand()*90;const t=new THREE.Mesh(new THREE.SphereGeometry(1.8+rand()*1.2,7,6),mat(0x356344));t.position.set(x,2,z);scene.add(t)}
+// waterfront promenade
+box(3,.3,410,concrete,18,.2,0);box(3,.3,410,concrete,-65,.2,0);
+for(let z=-195;z<200;z+=12){box(.25,1.2,.25,white,16,.8,z);box(.25,1.2,.25,white,-63,.8,z)}
+// traffic cars
+const cars=[];function makeCar(x,z,color,heading=0){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(3.3,1.15,6),mat(color,.45,.25));body.position.y=.9;g.add(body);const cabin=new THREE.Mesh(new THREE.BoxGeometry(2.6,.9,2.8),glass);cabin.position.set(0,1.85,-.25);g.add(cabin);for(const xx of [-1.5,1.5])for(const zz of [-1.9,1.9]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,12),dark);wheel.rotation.z=Math.PI/2;wheel.position.set(xx,.48,zz);g.add(wheel)}g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);cars.push({g,x,z,heading,speed:0,traffic:true});return g}
+for(let i=0;i<22;i++){const x=i%2?28+rand()*165:-195+rand()*120,z=-190+rand()*380;makeCar(x,z,[0xc5c8c8,0x20272c,0x9e3430,0x244d75,0xd4b33f][i%5],i%2?0:Math.PI)}
+// player
+const player=new THREE.Group();const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.9,4,8),mat(0x263e50));torso.position.y=1.25;player.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),mat(0xc58e6b));head.position.y=2.15;player.add(head);scene.add(player);player.position.set(125,0,10);
+let activeCar=null,heading=0,pitch=.22,keys={},locked=false,vel=0;
+const raycaster=new THREE.Raycaster();function nearestCar(){let best=null,dist=8;for(const c of cars){const d=c.g.position.distanceTo(player.position);if(d<dist){dist=d;best=c}}return best}
+function enterExit(){if(activeCar){player.position.copy(activeCar.g.position);player.position.x+=4;activeCar=null;document.querySelector('#mode').textContent='Zu Fuß'}else{const c=nearestCar();if(c){activeCar=c;document.querySelector('#mode').textContent='Fahrzeug'}}}
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')enterExit()});document.addEventListener('keyup',e=>keys[e.code]=false);
+renderer.domElement.addEventListener('click',()=>{if(!document.pointerLockElement)renderer.domElement.requestPointerLock()});document.addEventListener('pointerlockchange',()=>locked=!!document.pointerLockElement);document.addEventListener('mousemove',e=>{if(locked){heading-=e.movementX*.0022;pitch=Math.max(-.1,Math.min(.8,pitch+e.movementY*.0018))}});
+document.querySelector('#play').onclick=()=>{document.querySelector('#start').style.display='none';renderer.domElement.requestPointerLock()};
+function update(dt){const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0),side=(keys.KeyD?1:0)-(keys.KeyA?1:0);if(activeCar){activeCar.heading=heading;activeCar.speed+=(forward*(keys.ShiftLeft?34:20)-activeCar.speed*1.6)*dt;activeCar.speed=Math.max(-12,Math.min(48,activeCar.speed));activeCar.g.rotation.y=heading;activeCar.g.position.x-=Math.sin(heading)*activeCar.speed*dt;activeCar.g.position.z-=Math.cos(heading)*activeCar.speed*dt;player.position.copy(activeCar.g.position)}else{const speed=keys.ShiftLeft?12:5.5;player.position.x+=(-Math.sin(heading)*forward+Math.cos(heading)*side)*speed*dt;player.position.z+=(-Math.cos(heading)*forward-Math.sin(heading)*side)*speed*dt;player.rotation.y=heading}
+for(const c of cars){if(c.traffic){c.g.position.z+=Math.sin(c.heading)*0; c.g.position.x+=Math.sin(c.heading)*0;}}
+const target=activeCar?activeCar.g.position.clone().add(new THREE.Vector3(0,2,0)):player.position.clone().add(new THREE.Vector3(0,1.4,0));const distance=activeCar?12:8;const desired=new THREE.Vector3(target.x+Math.sin(heading)*distance*Math.cos(pitch),target.y+3+distance*Math.sin(pitch),target.z+Math.cos(heading)*distance*Math.cos(pitch));camera.position.lerp(desired,1-Math.exp(-5*dt));camera.lookAt(target);
+const x=player.position.x,z=player.position.z;document.querySelector('#location').textContent=x<-62?'HOBOKEN':'MANHATTAN';document.querySelector('#coords').textContent='Hudson · '+Math.round(x)+' / '+Math.round(z)+(activeCar?' · '+Math.round(Math.abs(activeCar.speed)*3.6)+' km/h':'');}
+let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>
