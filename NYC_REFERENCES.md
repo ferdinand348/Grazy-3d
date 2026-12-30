@@ -10,9 +10,9 @@ Scope: Manhattan street morphology, recognizable districts, building massing and
 | [NYC Open Data — BUILDING (5zhs-2jue)](https://data.cityofnewyork.us/City-Government/BUILDING/5zhs-2jue/about_data) | Polygon footprints, building names, roof height and construction year | Public NYC Open Data dataset; retain source attribution and check dataset-specific terms before redistribution | **Integrated at runtime** for a bounded Midtown Manhattan area |
 | [NYC Open Data — 3-D Building Model (tnru-abg2)](https://data.cityofnewyork.us/d/tnru-abg2) | Higher-detail city building massing / iconic roof forms | Public city dataset; review download terms and format before bundling | Research target; not yet imported |
 | [NYC Open Data — NYC 3D Model by Community District (u5j4-zxpn)](https://data.cityofnewyork.us/City-Government/NYC-3D-Model-by-Community-District/u5j4-zxpn) | 2014 aerial-survey building model, roofs, streets, parks and rail layers | Public city dataset; verify per-file terms | Research target; not yet imported |
-| [NYC Open Data — BUILDING_P](https://data.cityofnewyork.us/d/u9wf-3gbt) | Footprint cross-check / centroid layer | Public city dataset | Reference |
+| [NYC Open Data — BUILDING_P](https://data.cityofnewyork.us/d/u9wf-3gbt) | Footprint cross-check / centroid layer | Public city dataset | Reference |\n| [OpenStreetMap / Overpass API](https://www.openstreetmap.org/copyright) | Manhattan road center-lines and highway classes | Open Database Licence (ODbL); provide attribution and observe share-alike obligations for database derivatives | **Integrated at runtime** for the same Manhattan query area |
 
-The game requests a limited geographic subset of BUILDING from the Socrata JSON endpoint. It converts each polygon to a Three.js extrusion using height_roof for approximate building massing. It does **not** copy Google Maps, Google Street View, Bing Maps imagery or proprietary map tiles.
+The game requests a limited geographic subset of BUILDING from the Socrata JSON endpoint. It converts each polygon to a Three.js extrusion using height_roof for approximate building massing. The Manhattan road network is requested from OpenStreetMap through Overpass and drawn as road segments using highway classes. It does **not** copy Google Maps, Google Street View, Bing Maps imagery or proprietary map tiles.
 
 ## Photographic references reviewed
 
@@ -41,7 +41,7 @@ These are source pages, not permission to ignore their individual terms. Use the
 - Search-engine result pages (Google Images / Bing Images) are discovery tools only. The original host page and licence must be checked for every asset.
 - Google Street View, Google Maps and Bing Maps imagery are not used as game textures or geometry inputs.
 - The current implementation is a first GIS-backed massing pass, not photogrammetry, NeRF or Gaussian Splatting. It uses official building polygons extruded to approximate roof height.
-- The existing road network, Hoboken block geometry, bridge and vehicles are still provisional. They have not yet been matched to NYC street centreline / parcel datasets.
+- The Manhattan street network now comes from OpenStreetMap. Hoboken block geometry, bridge and vehicles are still provisional. Hoboken needs a separate OSM query and geographic alignment pass.
 - The NYC 2014 district 3D model and detailed official 3D building model are the next geometry imports. High-detail landmark models (Times Square signage, NYSE facade, Brooklyn Bridge towers, subway entrances) need separate modelling and visual QA.
 - Interior spaces are not included yet. Apartment, hotel and office interiors require separately sourced permissively licensed assets or original modelling.
 - Before redistributing any photo-derived texture, record creator, original URL, exact licence version, attribution text, download date and any ShareAlike obligations here.
