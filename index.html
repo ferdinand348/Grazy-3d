@@ -88,7 +88,7 @@ function addOfficialFootprint(poly,heightFeet,idx){
 }
 async function loadOfficialNYC(){
  const where="within_box(the_geom,40.780,-74.045,40.730,-73.965)";
- const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"5000",$order:"height_roof DESC"});
+ const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"12000"});
  try{
   const res=await fetch("https://data.cityofnewyork.us/resource/5zhs-2jue.json?"+params.toString(),{headers:{Accept:"application/json"}});
   if(!res.ok)throw new Error("NYC Open Data HTTP "+res.status);
