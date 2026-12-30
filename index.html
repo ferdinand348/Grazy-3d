@@ -18,7 +18,7 @@
  <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>SPACE — BRAKE</div>
  <div id="cross"></div><div id="tip">CLICK TO CAPTURE MOUSE · ESC TO RELEASE</div>
 </div>
-<div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 03</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Eine neue 3D-Stadtszene mit Straßenschluchten, individuellen Fassaden, Feuertreppen, Dachaufbauten, Straßenmöbeln und befahrbaren Straßen. Von den Hochhäusern Manhattans bis zur niedrigeren Waterfront von Hoboken.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
+<div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 04</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Erweiterte New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen und zusätzlichen Hoboken-Gebäuden. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -34,15 +34,14 @@ function block(w,h,d,m,x,y,z,parent=scene){return mesh(new THREE.BoxGeometry(w,h
 let seed=918273;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 function canvasFacade(kind,seedN){const c=document.createElement('canvas');c.width=512;c.height=1024;const g=c.getContext('2d');const colors=kind==='loft'?['#8d8275','#a99d8d','#756f68','#b4a999']:['#53616a','#68757b','#92928a','#465660','#9a9488'];g.fillStyle=colors[seedN%colors.length];g.fillRect(0,0,512,1024);g.fillStyle='rgba(20,25,29,.28)';for(let x=0;x<512;x+=8){g.fillRect(x,0,2,1024)};const floors=kind==='loft'?18:28,cols=kind==='loft'?6:8;for(let y=14;y<1024;y+=1024/floors){g.fillStyle='rgba(30,34,36,.75)';g.fillRect(0,y-3,512,5);for(let x=10;x<512-25;x+=512/cols){const lit=rnd()>.72;g.fillStyle=lit?'#d8caa0':'#182c3a';g.fillRect(x,y+5,Math.max(20,512/cols-13),1024/floors-16);g.fillStyle='rgba(190,211,219,.28)';g.fillRect(x+3,y+8,3,1024/floors-22);g.fillStyle='rgba(8,13,16,.5)';g.fillRect(x,y+1024/floors-16,Math.max(20,512/cols-13),4)}}g.fillStyle='rgba(255,255,255,.13)';for(let i=0;i<1000;i++){g.fillRect(rnd()*512,rnd()*1024,1,1)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return new THREE.MeshStandardMaterial({map:t,roughness:.72,metalness:.12})}
 const facadeMats=Array.from({length:12},(_,i)=>canvasFacade(i%4===0?'loft':'tower',i));
-const ground=block(1200,1,1100,mat(0x737b77),100,-.8,10);
-block(160,.7,1100,water,-28,-.35,10);
+const ground=block(2600,1,1500,mat(0x737b77),-300,-.8,10);
+// Hudson River corridor between Hoboken and Manhattan
+block(1050,.7,1500,water,-485,-.35,10);
 function road(x,z,w,d,orientation='x'){block(w,.18,d,asphalt,x,.02,z);if(orientation==='z'){for(let a=-d/2+4;a<d/2-2;a+=13)block(.14,.025,3.2,white,x,.12,z+a);for(let side of [-1,1])block(w,.13,.28,curb,x,.15,z+side*d/2)}else{for(let a=-w/2+4;a<w/2-2;a+=13)block(3.2,.025,.14,white,x+a,.12,z);for(let side of [-1,1])block(.28,.13,d,curb,x+side*w/2,.15,z)}}
-// Manhattan streets are loaded from OpenStreetMap road centre lines below.
-for(let x=-205;x<-68;x+=25){road(x,0,13,470,'z');block(1.7,.22,470,curb,x-7.5,.12,0);block(1.7,.22,470,curb,x+7.5,.12,0)}
-for(let z=-220;z<230;z+=27)road(-135,z,145,13,'x');
+// Manhattan and Hoboken street grids are loaded from OpenStreetMap below.
 // Real street centre-lines from OpenStreetMap (ODbL attribution; no proprietary map tiles)
 async function loadOSMStreets(){
- const bbox="40.742,-73.999,40.769,-73.970";
+ const bbox="40.730,-74.045,40.780,-73.965";
  const query='[out:json][timeout:25];(way["highway"]('+bbox+'););out geom;';
  try{
   const res=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(query)});
@@ -88,8 +87,8 @@ function addOfficialFootprint(poly,heightFeet,idx){
  const b=new THREE.Mesh(geom,[facade,roof]);b.castShadow=true;b.receiveShadow=true;officialCity.add(b);
 }
 async function loadOfficialNYC(){
- const where="within_box(the_geom,40.769,-73.999,40.742,-73.970)";
- const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"2500",$order:"height_roof DESC"});
+ const where="within_box(the_geom,40.780,-74.045,40.730,-73.965)";
+ const params=new URLSearchParams({$select:"the_geom,height_roof,name,construction_year",$where:where,$limit:"5000",$order:"height_roof DESC"});
  try{
   const res=await fetch("https://data.cityofnewyork.us/resource/5zhs-2jue.json?"+params.toString(),{headers:{Accept:"application/json"}});
   if(!res.ok)throw new Error("NYC Open Data HTTP "+res.status);
@@ -107,7 +106,33 @@ async function loadOfficialNYC(){
  }
 }
 loadOfficialNYC();
-for(let x=-197;x<-76;x+=25)for(let z=-210;z<215;z+=27){if(rnd()>.13)building(x,z,12+rnd()*8,12+rnd()*7,11+rnd()*24,true)}
+// Hoboken building footprints from OpenStreetMap; Manhattan uses the official NYC layer.
+async function loadHobokenBuildings(){
+ const q='[out:json][timeout:35];(way["building"](40.730,-74.045,40.780,-74.005););out body geom;';
+ try{
+  const res=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q)});
+  if(!res.ok)throw new Error("Overpass buildings HTTP "+res.status);
+  const data=await res.json();let count=0;
+  for(const el of data.elements||[]){
+   if(!el.geometry||el.geometry.length<4)continue;
+   const coords=el.geometry,meanLon=coords.reduce((n,p)=>n+p.lon,0)/coords.length;
+   if(meanLon>-74.005)continue;
+   const pts=coords.map(p=>geoToWorld(p.lon,p.lat));
+   const shape=new THREE.Shape();shape.moveTo(pts[0].x,-pts[0].z);
+   for(let i=1;i<pts.length;i++)shape.lineTo(pts[i].x,-pts[i].z);
+   shape.closePath();
+   const levels=Number(el.tags?.["building:levels"])||({house:3,apartments:6,residential:4,commercial:5,industrial:2}[el.tags?.building]||3);
+   const parsedHeight=parseFloat(el.tags?.height);
+   const h=THREE.MathUtils.clamp(parsedHeight?parsedHeight*.3048:levels*3.15,5,95);
+   const geo=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+   const b=new THREE.Mesh(geo,[facadeMats[count%facadeMats.length],mat(0x555b59,.9)]);
+   b.castShadow=true;b.receiveShadow=true;officialCity.add(b);count++;
+  }
+  document.querySelector("#zone").textContent="NYC + HOBOKEN / "+count+" HOBOKEN BUILDINGS";
+  console.info("OSM Hoboken: loaded",count,"building footprints");
+ }catch(err){console.warn("Hoboken buildings unavailable:",err)}
+}
+loadHobokenBuildings();
 // recognisable taller Midtown silhouettes
 // Landmark tower silhouettes are supplied by the official footprint layer above.
 // Hudson waterfront and Hoboken piers
@@ -119,7 +144,7 @@ for(let x=-190;x<220;x+=38)for(let z=-190;z<200;z+=54){block(.15,7,.15,steel,x,3
 for(let z=-190;z<200;z+=56){block(.18,4,.18,steel,22,2,z);for(let y=1;y<4;y++)mesh(new THREE.SphereGeometry(.15,8,8),new THREE.MeshBasicMaterial({color:[0xe84d3e,0xe7bd38,0x45c477][y-1]}),22.2,y,z)}
 // Vehicle meshes: detailed silhouette, windows, bumpers, wheels and lights
 const vehicles=[];function makeCar(x,z,color,heading=0,traffic=true){const g=new THREE.Group(),paint=mat(color,.28,.62),win=mat(0x263e4b,.16,.62);block(3.25,.78,6,paint,0,.8,0,g);block(2.7,.8,2.9,win,0,1.55,-.22,g);block(3.1,.16,5.7,mat(0x202426,.5,.5),0,.36,0,g);for(const xx of [-1.6,1.6])for(const zz of [-2,2]){const tire=mesh(new THREE.CylinderGeometry(.43,.43,.27,20),rubber,xx,.42,zz,g);tire.rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(.22,.22,.29,16),steel,xx,.42,zz,g).rotation.z=Math.PI/2}for(const xx of [-1.05,1.05]){block(.6,.2,.1,mat(0xf6e5bb,.2),xx,1.03,3.02,g);block(.6,.2,.1,mat(0xe74736,.2),xx,1.03,-3.02,g)}block(3.3,.16,.16,steel,0,.55,3.03,g);block(3.3,.16,.16,steel,0,.55,-3.03,g);g.position.set(x,0,z);g.rotation.y=heading;scene.add(g);const c={g,heading,speed:traffic?5+rnd()*6:0,traffic};vehicles.push(c);return c}
-for(let i=0;i<38;i++){const west=i%2===0;makeCar(west?-190+rnd()*110:35+rnd()*175,-210+rnd()*420,[0xc5c8c8,0x20272c,0x983b32,0x244d75,0xd4b33f,0xe4e1d7][i%6],west?Math.PI:0,true)}
+for(let i=0;i<38;i++){const x=i%3===0?-1120+rnd()*180:90+rnd()*300;makeCar(x,-210+rnd()*420,[0xc5c8c8,0x20272c,0x983b32,0x244d75,0xd4b33f,0xe4e1d7][i%6],i%3===0?Math.PI:0,true)}
 // player
 const player=new THREE.Group(),skin=mat(0xb98565),jacket=mat(0x263c48),trousers=mat(0x22272b);mesh(new THREE.CapsuleGeometry(.4,.8,5,10),jacket,0,1.28,0,player);mesh(new THREE.SphereGeometry(.29,16,12),skin,0,2.12,0,player);const legs=[];for(const x of [-.2,.2])legs.push(mesh(new THREE.CapsuleGeometry(.14,.7,4,8),trousers,x,.45,0,player));scene.add(player);player.position.set(125,0,10);
 let active=null,heading=0,pitch=.12,first=false,keys={},locked=false,walk=0;
@@ -133,7 +158,7 @@ if(active){active.speed+=(f*(keys.ShiftLeft?31:21)-active.speed*1.45)*dt;if(keys
 else{const v=keys.ShiftLeft?9.5:4.5;player.position.x+=(-Math.sin(heading)*f+Math.cos(heading)*s)*v*dt;player.position.z+=(-Math.cos(heading)*f-Math.sin(heading)*s)*v*dt;player.rotation.y=heading;walk+=dt*9;legs[0].rotation.x=Math.sin(walk)*.4*(f||s?1:0);legs[1].rotation.x=-Math.sin(walk)*.4*(f||s?1:0)}
 for(const c of vehicles){if(!c.traffic)continue;c.g.position.z-=Math.cos(c.heading)*c.speed*dt;if(c.heading===0&&c.g.position.z<-225)c.g.position.z=225;if(c.heading===Math.PI&&c.g.position.z>225)c.g.position.z=-225}
 const target=player.position.clone().add(new THREE.Vector3(0,1.45,0));let desired;if(first){desired=target.clone().add(new THREE.Vector3(0,active?1.0:.25,0));camera.position.lerp(desired,1-Math.exp(-15*dt));camera.lookAt(target.clone().add(new THREE.Vector3(-Math.sin(heading)*20,Math.sin(pitch)*20,-Math.cos(heading)*20)))}else{const dist=active?13:8;desired=new THREE.Vector3(target.x+Math.sin(heading)*dist*Math.cos(pitch),target.y+3+dist*Math.sin(pitch),target.z+Math.cos(heading)*dist*Math.cos(pitch));camera.position.lerp(desired,1-Math.exp(-5*dt));camera.lookAt(target)}
-const x=player.position.x,z=player.position.z;document.querySelector('#district').textContent=x<-65?'HOBOKEN WATERFRONT':x<25?'HUDSON RIVER':'MIDTOWN MANHATTAN';document.querySelector('#position').textContent=(40.7549-z*.0007).toFixed(4)+'° N · '+(73.9840+x*.0008).toFixed(4)+'° W';document.querySelector('#speed').textContent=active?Math.round(Math.abs(active.speed)*3.6)+' KM/H':'ON FOOT';document.querySelector('#vehicle').textContent=active?'SEDAN / '+Math.round(Math.abs(active.speed)*3.6)+' KM/H':'NONE'}
+const x=player.position.x,z=player.position.z;document.querySelector('#district').textContent=x<-850?'HOBOKEN WATERFRONT':x<0?'HUDSON RIVER':'MIDTOWN MANHATTAN';document.querySelector('#position').textContent=(40.7549-z*.0007).toFixed(4)+'° N · '+(73.9840+x*.0008).toFixed(4)+'° W';document.querySelector('#speed').textContent=active?Math.round(Math.abs(active.speed)*3.6)+' KM/H':'ON FOOT';document.querySelector('#vehicle').textContent=active?'SEDAN / '+Math.round(Math.abs(active.speed)*3.6)+' KM/H':'NONE'}
 let last=performance.now();function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-last)/1000);last=t;update(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
