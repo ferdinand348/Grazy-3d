@@ -7,7 +7,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 :root{color-scheme:dark;--acid:#d8ff3e;--glass:#0b141bdc}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#f1f3ee;font-family:'IBM Plex Mono',monospace}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}.mast{position:absolute;top:24px;left:28px}.mast strong{font:900 34px/.8 'Barlow Condensed',sans-serif;letter-spacing:1px}.mast span{display:block;color:var(--acid);font-size:9px;letter-spacing:2px;margin-top:8px}.coords{position:absolute;top:25px;right:28px;text-align:right;font-size:10px;line-height:1.8;text-shadow:0 2px 6px #000}.coords b{font:800 19px 'Barlow Condensed';letter-spacing:1px}.panel{position:absolute;bottom:24px;left:28px;padding:12px 15px;background:var(--glass);border:1px solid #ffffff25;border-left:3px solid var(--acid);backdrop-filter:blur(12px);font-size:10px;line-height:1.8;min-width:210px}.panel b{color:var(--acid)}.controls{left:auto;right:28px;text-align:right;border-left:0;border-right:3px solid var(--acid)}#cross{position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);opacity:.7}#cross:before,#cross:after{content:'';position:absolute;background:#fff;box-shadow:0 0 4px #000}#cross:before{width:1px;height:15px;left:7px}#cross:after{height:1px;width:15px;top:7px}#start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(90deg,#08131bf2,#08131b99),url('https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=2200&q=85') center/cover}#start .intro{width:min(650px,calc(100% - 34px));padding:clamp(24px,5vw,52px);background:#09141ae8;border:1px solid #ffffff35;box-shadow:0 30px 100px #0009}#start small{color:var(--acid);letter-spacing:3px;font-size:9px}h1{font:900 clamp(58px,10vw,112px)/.76 'Barlow Condensed';letter-spacing:-2px;margin:22px 0 18px}h1 em{font-style:normal;color:var(--acid)}#start p{max-width:480px;color:#b9c3c4;font-size:11px;line-height:1.9}button{pointer-events:auto;background:var(--acid);color:#10150a;border:0;padding:15px 22px;margin-top:18px;font:600 10px 'IBM Plex Mono';letter-spacing:1px;cursor:pointer}#tip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:9px;color:#d4d8d4;text-shadow:0 2px 5px #000;white-space:nowrap}@media(max-width:650px){.mast{top:14px;left:14px}.mast strong{font-size:25px}.coords{top:14px;right:14px}.panel{left:10px;bottom:10px;min-width:0;font-size:8px;padding:8px}.controls{right:10px;max-width:155px}#tip{display:none}}
+#hud{position:fixed;inset:0;pointer-events:none}.mast{position:absolute;top:24px;left:28px}.mast strong{font:900 34px/.8 'Barlow Condensed',sans-serif;letter-spacing:1px}.mast span{display:block;color:var(--acid);font-size:9px;letter-spacing:2px;margin-top:8px}.coords{position:absolute;top:25px;right:28px;text-align:right;font-size:10px;line-height:1.8;text-shadow:0 2px 6px #000}.coords b{font:800 19px 'Barlow Condensed';letter-spacing:1px}.panel{position:absolute;bottom:24px;left:28px;padding:12px 15px;background:var(--glass);border:1px solid #ffffff25;border-left:3px solid var(--acid);backdrop-filter:blur(12px);font-size:10px;line-height:1.8;min-width:210px}.panel b{color:var(--acid)}.controls{left:auto;right:28px;text-align:right;border-left:0;border-right:3px solid var(--acid)}
+#google-view{display:none;position:fixed;inset:0;z-index:4;background:#071018}
+#google-map-host{position:absolute;inset:0}
+#google-view gmp-map-3d{display:block;width:100%;height:100%}
+.google-tools{position:absolute;z-index:2;top:16px;left:16px;max-width:min(440px,calc(100% - 32px));padding:14px;background:#08151bea;border:1px solid #ffffff44;box-shadow:0 12px 40px #0009;backdrop-filter:blur(12px);font-size:10px;line-height:1.7}
+.google-tools b{color:var(--acid)}
+.google-tools input{display:block;width:min(380px,75vw);padding:10px;margin-top:8px;background:#101e27;color:#fff;border:1px solid #68757b;font:11px 'IBM Plex Mono'}
+.google-tools button{margin:8px 6px 0 0;padding:10px 12px}
+.google-tools .muted{color:#bac5c9;font-size:9px}
+#google-error{color:#ffb6a8;margin-top:6px}#cross{position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);opacity:.7}#cross:before,#cross:after{content:'';position:absolute;background:#fff;box-shadow:0 0 4px #000}#cross:before{width:1px;height:15px;left:7px}#cross:after{height:1px;width:15px;top:7px}#start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(90deg,#08131bf2,#08131b99),url('https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=2200&q=85') center/cover}#start .intro{width:min(650px,calc(100% - 34px));padding:clamp(24px,5vw,52px);background:#09141ae8;border:1px solid #ffffff35;box-shadow:0 30px 100px #0009}#start small{color:var(--acid);letter-spacing:3px;font-size:9px}h1{font:900 clamp(58px,10vw,112px)/.76 'Barlow Condensed';letter-spacing:-2px;margin:22px 0 18px}h1 em{font-style:normal;color:var(--acid)}#start p{max-width:480px;color:#b9c3c4;font-size:11px;line-height:1.9}button{pointer-events:auto;background:var(--acid);color:#10150a;border:0;padding:15px 22px;margin-top:18px;font:600 10px 'IBM Plex Mono';letter-spacing:1px;cursor:pointer}#tip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:9px;color:#d4d8d4;text-shadow:0 2px 5px #000;white-space:nowrap}@media(max-width:650px){.mast{top:14px;left:14px}.mast strong{font-size:25px}.coords{top:14px;right:14px}.panel{left:10px;bottom:10px;min-width:0;font-size:8px;padding:8px}.controls{right:10px;max-width:155px}#tip{display:none}}
 </style>
 </head>
 <body>
@@ -15,10 +24,10 @@
  <div class="mast"><strong>NEW YORK<br>AFTER HOURS</strong><span>MANHATTAN / HOBOKEN — OPEN CITY</span></div>
  <div class="coords"><b id="district">MIDTOWN MANHATTAN</b><br><span id="position">40.7549° N · 73.9840° W</span><br><span id="speed">ON FOOT</span></div>
  <div class="panel"><b id="zone">CITY STATUS / LIVE</b><br>MODE <span id="mode">THIRD PERSON</span><br>VEHICLE <span id="vehicle">NONE</span></div>
- <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>SPACE — BRAKE</div>
+ <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>SPACE — BRAKE<br>G — GOOGLE 3D CITY VIEW</div>
  <div id="cross"></div><div id="tip">CLICK TO CAPTURE MOUSE · ESC TO RELEASE</div>
 </div>
-<div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 04</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Erweiterte New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen und zusätzlichen Hoboken-Gebäuden. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
+<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 04</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Erweiterte New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen und zusätzlichen Hoboken-Gebäuden. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -148,10 +157,33 @@ for(let i=0;i<38;i++){const x=i%3===0?-1120+rnd()*180:90+rnd()*300;makeCar(x,-21
 // player
 const player=new THREE.Group(),skin=mat(0xb98565),jacket=mat(0x263c48),trousers=mat(0x22272b);mesh(new THREE.CapsuleGeometry(.4,.8,5,10),jacket,0,1.28,0,player);mesh(new THREE.SphereGeometry(.29,16,12),skin,0,2.12,0,player);const legs=[];for(const x of [-.2,.2])legs.push(mesh(new THREE.CapsuleGeometry(.14,.7,4,8),trousers,x,.45,0,player));scene.add(player);player.position.set(125,0,10);
 let active=null,heading=0,pitch=.12,first=false,keys={},locked=false,walk=0;
+let googleMapReady=false;
+const googleView=document.querySelector('#google-view');
+const googleKeyInput=document.querySelector('#google-key');
+const googleError=document.querySelector('#google-error');
+try{googleKeyInput.value=localStorage.getItem('ny_google_maps_key')||''}catch{}
+async function openGoogleCity(){
+ googleView.style.display='block';document.exitPointerLock?.();
+ if(googleMapReady)return;
+ const key=googleKeyInput.value.trim();if(!key){googleError.textContent='Bitte zuerst deinen Google Maps API-Key eintragen.';return}
+ googleError.textContent='Google 3D Maps wird geladen …';
+ try{
+  try{localStorage.setItem('ny_google_maps_key',key)}catch{}
+  if(!window.google?.maps?.importLibrary){
+   await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&v=beta&libraries=maps3d';script.async=true;script.onload=resolve;script.onerror=()=>reject(new Error('Google Maps API konnte nicht geladen werden. Prüfe Key, API-Freigabe und Abrechnung.'));document.head.appendChild(script)});
+  }
+  await window.google.maps.importLibrary('maps3d');
+  const map=document.createElement('gmp-map-3d');
+  map.setAttribute('center','40.744,-74.000,0');map.setAttribute('range','6500');map.setAttribute('tilt','66');map.setAttribute('heading','15');map.setAttribute('mode','HYBRID');
+  document.querySelector('#google-map-host').replaceChildren(map);googleMapReady=true;googleError.textContent='3D-Ansicht geladen. Google-Karteninhalte werden direkt von Google gerendert.';
+ }catch(err){googleError.textContent=err.message||'Google 3D Maps konnte nicht geladen werden.'}
+}
+document.querySelector('#google-load').addEventListener('click',openGoogleCity);
+document.querySelector('#google-close').addEventListener('click',()=>{googleView.style.display='none';renderer.domElement.requestPointerLock?.()});
 function nearest(){let found=null,dist=9;for(const c of vehicles){const d=c.g.position.distanceTo(player.position);if(d<dist){found=c;dist=d}}return found}
 function toggleCar(){if(active){player.position.copy(active.g.position);player.position.x+=4;active=null}else{active=nearest()}sync()}
 function sync(){document.querySelector('#mode').textContent=first?'FIRST PERSON':'THIRD PERSON';document.querySelector('#vehicle').textContent=active?'SEDAN / '+Math.round(Math.abs(active.speed)*3.6)+' KM/H':'ON FOOT'}
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')toggleCar();if(e.code==='KeyV'){first=!first;sync()}});addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyG'){googleView.style.display==='block'?(googleView.style.display='none'):openGoogleCity()}if(e.code==='KeyE')toggleCar();if(e.code==='KeyV'){first=!first;sync()}});addEventListener('keyup',e=>keys[e.code]=false);
 renderer.domElement.addEventListener('click',()=>{if(!document.pointerLockElement)renderer.domElement.requestPointerLock()});document.querySelector('#enter').onclick=()=>{document.querySelector('#start').style.display='none';renderer.domElement.requestPointerLock()};document.addEventListener('pointerlockchange',()=>locked=!!document.pointerLockElement);document.addEventListener('mousemove',e=>{if(locked){heading-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch+e.movementY*.0018,-.25,.6)}});
 function update(dt){const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
 if(active){active.speed+=(f*(keys.ShiftLeft?31:21)-active.speed*1.45)*dt;if(keys.Space)active.speed*=Math.max(0,1-5*dt);active.speed=THREE.MathUtils.clamp(active.speed,-16,48);active.heading+=((keys.KeyD?1:0)-(keys.KeyA?1:0))*dt*(.65+Math.min(Math.abs(active.speed)/24,1.2))*Math.sign(active.speed||1);active.g.rotation.y=active.heading;active.g.position.x-=Math.sin(active.heading)*active.speed*dt;active.g.position.z-=Math.cos(active.heading)*active.speed*dt;player.position.copy(active.g.position);heading=active.heading}
