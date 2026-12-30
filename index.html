@@ -34,8 +34,8 @@ function block(w,h,d,m,x,y,z,parent=scene){return mesh(new THREE.BoxGeometry(w,h
 let seed=918273;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 function canvasFacade(kind,seedN){const c=document.createElement('canvas');c.width=512;c.height=1024;const g=c.getContext('2d');const colors=kind==='loft'?['#8d8275','#a99d8d','#756f68','#b4a999']:['#53616a','#68757b','#92928a','#465660','#9a9488'];g.fillStyle=colors[seedN%colors.length];g.fillRect(0,0,512,1024);g.fillStyle='rgba(20,25,29,.28)';for(let x=0;x<512;x+=8){g.fillRect(x,0,2,1024)};const floors=kind==='loft'?18:28,cols=kind==='loft'?6:8;for(let y=14;y<1024;y+=1024/floors){g.fillStyle='rgba(30,34,36,.75)';g.fillRect(0,y-3,512,5);for(let x=10;x<512-25;x+=512/cols){const lit=rnd()>.72;g.fillStyle=lit?'#d8caa0':'#182c3a';g.fillRect(x,y+5,Math.max(20,512/cols-13),1024/floors-16);g.fillStyle='rgba(190,211,219,.28)';g.fillRect(x+3,y+8,3,1024/floors-22);g.fillStyle='rgba(8,13,16,.5)';g.fillRect(x,y+1024/floors-16,Math.max(20,512/cols-13),4)}}g.fillStyle='rgba(255,255,255,.13)';for(let i=0;i<1000;i++){g.fillRect(rnd()*512,rnd()*1024,1,1)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return new THREE.MeshStandardMaterial({map:t,roughness:.72,metalness:.12})}
 const facadeMats=Array.from({length:12},(_,i)=>canvasFacade(i%4===0?'loft':'tower',i));
-const ground=block(600,1,500,mat(0x737b77),0,-.8,0);
-block(90,.7,490,water,-28,-.35,0);
+const ground=block(1200,1,1100,mat(0x737b77),100,-.8,10);
+block(160,.7,1100,water,-28,-.35,10);
 function road(x,z,w,d,orientation='x'){block(w,.18,d,asphalt,x,.02,z);if(orientation==='z'){for(let a=-d/2+4;a<d/2-2;a+=13)block(.14,.025,3.2,white,x,.12,z+a);for(let side of [-1,1])block(w,.13,.28,curb,x,.15,z+side*d/2)}else{for(let a=-w/2+4;a<w/2-2;a+=13)block(3.2,.025,.14,white,x+a,.12,z);for(let side of [-1,1])block(.28,.13,d,curb,x+side*w/2,.15,z)}}
 // Manhattan streets are loaded from OpenStreetMap road centre lines below.
 for(let x=-205;x<-68;x+=25){road(x,0,13,470,'z');block(1.7,.22,470,curb,x-7.5,.12,0);block(1.7,.22,470,curb,x+7.5,.12,0)}
