@@ -66,7 +66,7 @@ loadOSMStreets();
 for(let z=-210;z<215;z+=56)for(let x=25;x<225;x+=27){for(let k=-4;k<=4;k++)block(1.5,.035,.7,white,x+k*1.7,.14,z+7)}
 for(let i=0;i<80;i++){const x=-190+rnd()*400,z=-210+rnd()*420;const cover=mesh(new THREE.CylinderGeometry(.55,.55,.05,20),steel,x,.15,z);cover.rotation.x=Math.PI/2}
 // Brooklyn/Hudson bridge-like crossing
-for(const z of [-125,105]){block(105,1.1,15,mat(0x777e7f),-26,2,z);for(const x of [-70,18]){block(2,25,2,steel,x,13,z);block(3,1,2,steel,x,25,z)}for(let x=-75;x<25;x+=4){const h=4+Math.abs(x+25)*.1;block(.12,h,.12,steel,x,h/2+2.5,z-5);block(.12,h,.12,steel,x,h/2+2.5,z+5)}block(105,.35,.4,white,-26,7,z-6);block(105,.35,.4,white,-26,7,z+6)}
+for(const z of [-125,105]){block(900,1.1,15,mat(0x777e7f),-485,2,z);for(const x of [-800,-170]){block(2,25,2,steel,x,13,z);block(3,1,2,steel,x,25,z)}for(let x=-900;x<-70;x+=12){const h=4+Math.abs(x+25)*.1;block(.12,h,.12,steel,x,h/2+2.5,z-5);block(.12,h,.12,steel,x,h/2+2.5,z+5)}block(900,.35,.4,white,-485,7,z-6);block(900,.35,.4,white,-485,7,z+6)}
 // Individual blocks, rooftop silhouettes, facade texture and fire escapes
 function building(x,z,w,d,h,loft=false){const m=facadeMats[Math.floor(rnd()*facadeMats.length)];const b=block(w,h,d,m,x,h/2,z);const roof=mat(loft?0x4c4a46:0x555b5e,.9);block(w+1,.6,d+1,roof,x,h+.3,z);if(h>30){for(let i=0;i<2+Math.floor(rnd()*3);i++){const rx=x+(rnd()-.5)*w*.55,rz=z+(rnd()-.5)*d*.55;block(2+rnd()*3,2+rnd()*4,2+rnd()*3,steel,rx,h+1.5,rz)}}
 if(loft){const floors=Math.max(2,Math.floor(h/3.5));for(let f=1;f<floors;f++){const yy=f*3.5;block(w+.08,.14,.12,mat(0x343b3c),x,yy,z+d/2+.08);for(let side of [-1,1]){block(.1,2.2,.1,steel,x+side*(w/2-.5),yy+1,z+d/2+.18)}}}
@@ -123,7 +123,7 @@ async function loadHobokenBuildings(){
    shape.closePath();
    const levels=Number(el.tags?.["building:levels"])||({house:3,apartments:6,residential:4,commercial:5,industrial:2}[el.tags?.building]||3);
    const parsedHeight=parseFloat(el.tags?.height);
-   const h=THREE.MathUtils.clamp(parsedHeight?parsedHeight*.3048:levels*3.15,5,95);
+   const h=THREE.MathUtils.clamp(parsedHeight?parsedHeight:levels*3.15,5,95);
    const geo=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false});geo.rotateX(-Math.PI/2);
    const b=new THREE.Mesh(geo,[facadeMats[count%facadeMats.length],mat(0x555b59,.9)]);
    b.castShadow=true;b.receiveShadow=true;officialCity.add(b);count++;
