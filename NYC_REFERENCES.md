@@ -49,3 +49,12 @@ These are source pages, not permission to ignore their individual terms. Use the
 ## Current implementation
 
 index.html requests up to 12,000 NYC building records in a wider Manhattan/Hudson-area bounding box from NYC Open Data at runtime, plus OSM road geometry and Hoboken building ways. The OSM/NYC requests require a live connection and may be throttled or unavailable; counts are shown in the HUD/log. If the public endpoint is unavailable, the HUD reports that the official city model is offline and the rest of the prototype remains playable.
+
+
+## Optional Google 3D reference view (Build 05)
+
+The game now includes an optional Google Maps JavaScript API 3D Maps reference overlay. Press **G** in the game to open it, enter a browser-local API key, and load a Google 3D view centered on the Hudson riverfront between Manhattan and Hoboken. This is a separate reference view, not Google geometry imported into the Three.js game world. Google renders its own map content in the official web component.
+
+Setup: enable the Maps JavaScript API and billing in Google Cloud, create a browser key restricted by HTTP referrer to the deployed GitHub Pages origin and restrict it to the Maps JavaScript API. The key is stored only in that browser's local storage. Do not commit the key to the repository. Google documents the 3D Maps web component and API-key setup here: https://developers.google.com/maps/documentation/javascript/3d/get-started and https://developers.google.com/maps/documentation/javascript/3d/overview.
+
+For EEA-billed projects, Google's Photorealistic 3D Tiles Map Tiles API endpoint is unavailable; Google's Maps JavaScript API 3D Maps is the alternative integration path documented by Google. Actual display depends on account configuration, billing, API enablement, browser referrer restrictions and regional coverage. The Google overlay has not been verified with a live API key in this repository.
