@@ -27,7 +27,7 @@
  <div class="panel controls"><b>FIELD CONTROLS</b><br>W A S D — MOVE / DRIVE<br>MOUSE — LOOK AROUND<br>V — CAMERA VIEW<br>E — ENTER / EXIT CAR<br>SHIFT — SPRINT / THROTTLE<br>SPACE — BRAKE<br>G — GOOGLE 3D CITY VIEW</div>
  <div id="cross"></div><div id="tip">CLICK TO CAPTURE MOUSE · ESC TO RELEASE</div>
 </div>
-<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 06 · PERFORMANCE UPDATE</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Erweiterte New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen und zusätzlichen Hoboken-Gebäuden. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
+<div id="google-view"><div id="google-map-host"></div><div class="google-tools"><b>GOOGLE 3D CITY REFERENCE</b><div>Fotorealistische 3D-Ansicht von Manhattan und Hoboken. Separater Referenzmodus – nicht Teil der begehbaren Spielgeometrie.</div><input id="google-key" type="password" autocomplete="off" placeholder="Google Maps JavaScript API Key"><button id="google-load">3D-KARTE LADEN</button><button id="google-close">ZURÜCK INS SPIEL</button><div class="muted">Benötigt aktivierte Maps JavaScript API, Abrechnung und einen auf deine GitHub-Pages-Domain eingeschränkten Schlüssel. Der Schlüssel bleibt nur in diesem Browser gespeichert.</div><div id="google-error"></div></div></div><div id="start"><div class="intro"><small>IMMERSIVE CITY SIMULATION / BUILD 07 · MANHATTAN LANDMARKS</small><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>New-York-Welt mit amtlichen Manhattan-Gebäudegrundrissen, echten OSM-Straßen, Hoboken-Gebäuden und markanten Manhattan-Wahrzeichen. Die Karte umfasst jetzt beide Ufer des Hudson River.</p><p>Wähle ein Fahrzeug auf der Straße mit <b>E</b>. Mit <b>V</b> wechselst du zwischen Ego- und Verfolgerkamera.</p><button id="enter">ENTER THE CITY ↗</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -146,8 +146,37 @@ async function loadHobokenBuildings(){
  }catch(err){console.warn("Hoboken buildings unavailable:",err)}
 }
 loadHobokenBuildings();
-// recognisable taller Midtown silhouettes
-// Landmark tower silhouettes are supplied by the official footprint layer above.
+// Distinctive Manhattan landmarks: approximate massing at real geographic positions.
+function landmarkTower(lon,lat,profile,baseW,baseD,height,materialIndex){
+ const p=geoToWorld(lon,lat),g=new THREE.Group();scene.add(g);g.position.set(p.x,0,p.z);
+ const facade=facadeMats[materialIndex%facadeMats.length],roof=mat(0x596166,.78,.18);
+ const section=(w,d,y,h,m=facade)=>block(w,h,d,m,0,y+h/2,0,g);
+ if(profile==='empire'){
+  section(baseW,baseD,0,height*.48);section(baseW*.76,baseD*.76,height*.48,height*.20);
+  section(baseW*.54,baseD*.54,height*.68,height*.17);section(baseW*.34,baseD*.34,height*.85,height*.09);
+  section(baseW*.2,baseD*.2,height*.94,height*.035,roof);
+  const spire=mesh(new THREE.CylinderGeometry(.12,.75,height*.22,8),steel,0,height*1.08,0,g);
+  spire.castShadow=false;
+ }else if(profile==='chrysler'){
+  section(baseW,baseD,0,height*.72);section(baseW*.82,baseD*.82,height*.72,height*.12);
+  for(let i=0;i<5;i++){const w=baseW*(.72-i*.115);const y=height*(.84+i*.027);section(w,w*.78,y,height*.027,roof)}
+  section(baseW*.16,baseD*.16,height*.975,height*.07,steel);
+ }else{
+  section(baseW,baseD,0,height*.82);section(baseW*.7,baseD*.7,height*.82,height*.12);
+  section(baseW*.38,baseD*.38,height*.94,height*.06,roof);
+ }
+ block(baseW+1,.7,baseD+1,roof,0,.35,0,g);
+ return g;
+}
+landmarkTower(-73.9857,40.7484,'empire',29,29,112,2);
+landmarkTower(-73.9754,40.7516,'chrysler',25,25,96,5);
+// Flatiron's recognisable triangular plan, positioned at Madison Square.
+{
+ const p=geoToWorld(-73.9897,40.7411),shape=new THREE.Shape();
+ shape.moveTo(-3,-34);shape.lineTo(13,-34);shape.lineTo(13,34);shape.lineTo(-13,34);shape.closePath();
+ const geo=new THREE.ExtrudeGeometry(shape,{depth:47,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+ const b=new THREE.Mesh(geo,[facadeMats[3],mat(0x65625b,.9)]);b.position.set(p.x,0,p.z);b.castShadow=false;b.receiveShadow=false;scene.add(b);
+}
 // Hudson waterfront and Hoboken piers
 for(let z=-205;z<215;z+=22){block(1.2,1.2,1.2,steel,18,.7,z);block(1.2,1.2,1.2,steel,-72,.7,z)}block(2,.4,450,curb,18,.25,0);
 // park with paths and layered foliage
