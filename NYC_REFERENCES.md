@@ -1,0 +1,51 @@
+# New York reconstruction — source register
+
+Research snapshot: 30 December 2026  
+Scope: Manhattan street morphology, recognizable districts, building massing and visual reference photography.
+
+## Primary geometry sources
+
+| Source | Intended use | Rights / conditions | Status |
+|---|---|---|---|
+| [NYC Open Data — BUILDING (5zhs-2jue)](https://data.cityofnewyork.us/City-Government/BUILDING/5zhs-2jue/about_data) | Polygon footprints, building names, roof height and construction year | Public NYC Open Data dataset; retain source attribution and check dataset-specific terms before redistribution | **Integrated at runtime** for a bounded Midtown Manhattan area |
+| [NYC Open Data — 3-D Building Model (tnru-abg2)](https://data.cityofnewyork.us/d/tnru-abg2) | Higher-detail city building massing / iconic roof forms | Public city dataset; review download terms and format before bundling | Research target; not yet imported |
+| [NYC Open Data — NYC 3D Model by Community District (u5j4-zxpn)](https://data.cityofnewyork.us/City-Government/NYC-3D-Model-by-Community-District/u5j4-zxpn) | 2014 aerial-survey building model, roofs, streets, parks and rail layers | Public city dataset; verify per-file terms | Research target; not yet imported |
+| [NYC Open Data — BUILDING_P](https://data.cityofnewyork.us/d/u9wf-3gbt) | Footprint cross-check / centroid layer | Public city dataset | Reference |
+
+The game requests a limited geographic subset of BUILDING from the Socrata JSON endpoint. It converts each polygon to a Three.js extrusion using height_roof for approximate building massing. It does **not** copy Google Maps, Google Street View, Bing Maps imagery or proprietary map tiles.
+
+## Photographic references reviewed
+
+These are source pages, not permission to ignore their individual terms. Use the linked original file page for attribution and licence details; do not hotlink a thumbnail as a game texture.
+
+| District / subject | Reference | Author / source | Licence shown on source page | Use |
+|---|---|---|---|---|
+| Manhattan skyline from Brooklyn Bridge Park | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_from_Brooklyn_Bridge_Park.jpg) | Arribas91, own work | CC BY-SA (verify exact version on file page) | Skyline silhouette and riverfront composition |
+| Downtown skyline panorama | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Skyline_(10762093613).jpg) | spurekar / Flickr | CC BY 2.0 | Downtown skyline profile |
+| Times Square | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Times_Square,_NYC.jpg) | Macieklew, own work | CC BY-SA 4.0 | Signage density, canyon proportions, nighttime colour |
+| Times Square (2023) | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Times_Square,_New_York_City,_20231003_1232_1916.jpg) | Jakub Hałun, own work | CC BY 4.0 | Modern street and facade reference |
+| Central Park aerial | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:2010_New_York_City_Central_Park_aerial.jpg) | Nicholas Hartmann, own work | CC BY-SA 4.0 | Park perimeter and landscape massing |
+| Fifth Avenue | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Fifth_Ave_-_explore_8.05.2014_-_Flickr_-_Maciek_Lulko.jpg) | Maciek Lulko / Flickr | Verify on source file page | Avenue scale and street canyon |
+| Fifth Avenue (CC BY-SA option) | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:5th_Avenue_in_NYC.jpg) | Teo Romera / Flickr | CC BY-SA 2.0 | Avenue perspective |
+| Wall Street | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Wall_Street,_New_York_City.jpg) | Francesca.hyanna19, own work | CC BY-SA 4.0 | Narrow financial-district street canyon |
+| New York Stock Exchange | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange,_Wall_Street,_New_York_City.jpg) | Francesca.hyanna19, own work | CC BY-SA 4.0 | Institutional facade reference |
+| Broadway | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Broadway_street_scene_at_116th_Street,_Manhattan,_New_York_City.jpg) | Z3lvs, own work | Verify on source file page | Broadway street scene and diagonal street character |
+| Brooklyn Bridge | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_1_New_York.JPG) | Christoph Radtke, own work | CC BY 3.0 or GFDL 1.2 (choose a listed licence and comply) | Bridge tower and cable reference |
+| Subway entrance | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:NYC_Subway_entrance_BW_vc.jpg) | Paul Sableman | CC BY 2.0 | Subway stair / street furniture reference |
+| Brownstone residential facade | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:2005_New_York_City_upper_West_Side_brownstone.jpg) | Nicholas Hartmann, own work | CC BY-SA 4.0 | Residential facade proportions |
+| Hoboken view toward Manhattan | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_from_Hoboken_171.jpg) | Kidfly182, own work | CC BY 4.0 | Cross-river skyline and waterfront |
+| Hoboken waterfront panorama | [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_from_Hoboken_148.jpg) | Kidfly182, own work | CC BY 4.0 | Skyline spacing from Hoboken |
+
+## Reconstruction notes and limitations
+
+- Search-engine result pages (Google Images / Bing Images) are discovery tools only. The original host page and licence must be checked for every asset.
+- Google Street View, Google Maps and Bing Maps imagery are not used as game textures or geometry inputs.
+- The current implementation is a first GIS-backed massing pass, not photogrammetry, NeRF or Gaussian Splatting. It uses official building polygons extruded to approximate roof height.
+- The existing road network, Hoboken block geometry, bridge and vehicles are still provisional. They have not yet been matched to NYC street centreline / parcel datasets.
+- The NYC 2014 district 3D model and detailed official 3D building model are the next geometry imports. High-detail landmark models (Times Square signage, NYSE facade, Brooklyn Bridge towers, subway entrances) need separate modelling and visual QA.
+- Interior spaces are not included yet. Apartment, hotel and office interiors require separately sourced permissively licensed assets or original modelling.
+- Before redistributing any photo-derived texture, record creator, original URL, exact licence version, attribution text, download date and any ShareAlike obligations here.
+
+## Current implementation
+
+index.html requests up to 2,500 Manhattan building records in a bounded Midtown area from NYC Open Data at runtime. If the public endpoint is unavailable, the HUD reports that the official city model is offline and the rest of the prototype remains playable.
