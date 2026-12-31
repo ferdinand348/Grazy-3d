@@ -1,24 +1,2 @@
-const PRODUCTS=[
-{id:'click-cube',name:'Click Cube',price:6.90},{id:'gear-clicker',name:'Gear Clicker',price:8.50},{id:'magnet-slider',name:'Magnet Slider',price:9.90},{id:'haptic-slider',name:'Haptic Slider',price:11.90},{id:'infinity-cube',name:'Infinity Cube',price:7.90},{id:'flexi-dragon',name:'Flexi Dragon',price:12.90},{id:'flexi-octopus',name:'Flexi Octopus',price:10.90},{id:'moon-lamp',name:'Moon Lamp',price:24.90}
-];
-const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
-const cart=new Map();const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
-const drawer=$('#cart-drawer'),backdrop=$('#drawer-backdrop'),toast=$('#toast');
-let toastTimer;
-function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2100)}
-function openCart(){document.body.classList.add('cart-open');drawer.setAttribute('aria-hidden','false')}
-function closeCart(){document.body.classList.remove('cart-open');drawer.setAttribute('aria-hidden','true')}
-function add(id){cart.set(id,(cart.get(id)||0)+1);renderCart();notify('Zum Warenkorb hinzugefügt')}
-function change(id,delta){const n=(cart.get(id)||0)+delta;if(n<=0)cart.delete(id);else cart.set(id,n);renderCart()}
-function renderCart(){const count=[...cart.values()].reduce((a,b)=>a+b,0);$('#cart-count').textContent=count;$('#cart-items').innerHTML='';let total=0;if(!count){$('#cart-items').innerHTML='<p class="cart-empty">Dein Warenkorb ist noch leer.</p>'}else{for(const [id,qty] of cart){const p=PRODUCTS.find(x=>x.id===id);total+=p.price*qty;const row=document.createElement('div');row.className='cart-row';row.innerHTML='<div><h3>'+p.name+'</h3><p>'+money(p.price)+' · '+money(p.price*qty)+'</p></div><div class="cart-controls"><button type="button" aria-label="Menge verringern">−</button><span>'+qty+'</span><button type="button" aria-label="Menge erhöhen">+</button></div>';const buttons=row.querySelectorAll('button');buttons[0].addEventListener('click',()=>change(id,-1));buttons[1].addEventListener('click',()=>change(id,1));$('#cart-items').append(row)}}$('#cart-total').textContent=money(total);$('#checkout-button').disabled=!count}
-$$('[data-add]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.add)));
-$('#open-cart').addEventListener('click',openCart);$('#close-cart').addEventListener('click',closeCart);backdrop.addEventListener('click',closeCart);
-$('#checkout-button').addEventListener('click',()=>{$('#checkout-dialog').showModal();closeCart()});$('#close-checkout').addEventListener('click',()=>$('#checkout-dialog').close());
-$$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterProducts()}));
-$('#product-search').addEventListener('input',filterProducts);
-function filterProducts(){const category=$('.filter.active').dataset.filter;const term=$('#product-search').value.trim().toLowerCase();let shown=0;$$('.product-card').forEach(card=>{const okCat=category==='all'||card.dataset.category===category;const okText=card.dataset.name.toLowerCase().includes(term);card.hidden=!(okCat&&okText);if(!card.hidden)shown++});$('#empty-state').hidden=shown!==0}
-function orderText(data){let lines=['Hallo Grazy3D,','', 'ich möchte folgende Produkte anfragen:',''];let total=0;for(const [id,qty] of cart){const p=PRODUCTS.find(x=>x.id===id);total+=p.price*qty;lines.push(qty+' × '+p.name+' – '+money(p.price*qty))}lines.push('', 'Zwischensumme (ohne Versand): '+money(total),'','Lieferadresse:',data.get('customer'),data.get('street'),data.get('zip')+' '+data.get('city'),'E-Mail: '+data.get('email'),'Zahlungswunsch: '+data.get('payment'),'','Bitte bestätigt mir Verfügbarkeit, Versandkosten und die Bankverbindung. Vielen Dank!');return lines.join('\n')}
-$('#checkout-form').addEventListener('submit',e=>{e.preventDefault();if(!cart.size)return;const data=new FormData(e.currentTarget);const subject=encodeURIComponent('Bestellanfrage Grazy3D');const body=encodeURIComponent(orderText(data));window.location.href='mailto:ferdinand_Reisnecker@icloud.com?subject='+subject+'&body='+body;$('#checkout-dialog').close();notify('Dein E-Mail-Programm wird geöffnet.')});
-$('#custom-form').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent('Individuelle Anfrage Grazy3D');const body=encodeURIComponent('Name: '+d.get('name')+'\nE-Mail: '+d.get('email')+'\n\nIdee:\n'+d.get('idea'));window.location.href='mailto:ferdinand_Reisnecker@icloud.com?subject='+subject+'&body='+body});
-$('#menu-toggle').addEventListener('click',()=>$('.main-nav').classList.toggle('open'));$$('.main-nav a').forEach(a=>a.addEventListener('click',()=>$('.main-nav').classList.remove('open')));
-$('#year').textContent=new Date().getFullYear();renderCart();
+// APEX GP: the game logic is contained in index.html.
+// The previous 3D-print shop/cart script has been retired.
