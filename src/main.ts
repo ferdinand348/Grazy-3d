@@ -241,6 +241,9 @@ function renderCatalog(){
  });
  $('#result-count').textContent=catalog.length+' Fidget Toys';
 }
+function update(id:string,delta:number){const next=(cart.get(id)||0)+delta;if(next<=0)cart.delete(id);else cart.set(id,Math.min(50,next));localStorage.setItem(CART_KEY,JSON.stringify([...cart.entries()]));drawCart()}
+function setCartOpen(open:boolean){document.body.classList.toggle('cart-open',open);$('#open-cart').setAttribute('aria-expanded',String(open))}
+function renderOrderSummary(){const el=$('#order-summary');el.replaceChildren();cart.forEach((quantity,id)=>{const p=catalog.find(x=>x.id===id);if(!p)return;const line=document.createElement('p');line.textContent=quantity+' × '+p.name+' — '+euro(salePrice(p.price)*quantity);el.append(line)});const total=document.createElement('strong');total.textContent='Gesamt: '+euro([...cart.entries()].reduce((sum,[id,q])=>{const p=catalog.find(x=>x.id===id);return sum+(p?salePrice(p.price)*q:0)},0));el.append(total)}
 function drawCart(){
  const list=$('#cart-items');list.replaceChildren();let count=0,total=0;
  cart.forEach((q,id)=>{const p=catalog.find(x=>x.id===id);if(!p)return;count+=q;total+=salePrice(p.price)*q;
@@ -248,7 +251,7 @@ function drawCart(){
   const controls=document.createElement('div');controls.className='cart-controls';const minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','Menge verringern');minus.onclick=()=>update(p.id,-1);const plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','Menge erhöhen');plus.onclick=()=>update(p.id,1);controls.append(minus,plus);line.append(info,controls);list.append(line);
  });
  if(!count){const empty=document.createElement('p');empty.className='cart-empty';empty.textContent='Dein Warenkorb wartet auf das erste Lieblingsstück.';list.append(empty)}
- $('#cart-count').textContent=String(count);$('#cart-count-label').textContent=count?'('+count+' Artikel)':'';$('#total').textContent=count?euro(total):'—';
+ $('#cart-count').textContent=String(count);$('#cart-count-label').textContent=count?'('+count+' Artikel)':'';$('#total').textContent=count?euro(total):'—';($('#checkout') as HTMLButtonElement).disabled=!count;
 }
 $('#checkout').addEventListener('click',()=>{
   if(!cart.size)return;
@@ -281,3 +284,4 @@ document.querySelectorAll<HTMLAnchorElement>('[data-about-close]').forEach(link=
 
 $('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open));$('#menu').setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')});document.querySelectorAll<HTMLAnchorElement>('#nav a').forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-label','Menü öffnen')}));
 drawCart();
+$('#open-cart').addEventListener('click',()=>setCartOpen(true));$('#close-cart').addEventListener('click',()=>setCartOpen(false));$('#shade').addEventListener('click',()=>setCartOpen(false));
