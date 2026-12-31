@@ -17,6 +17,6 @@ jobs:
       - run: npm run build
       - name: Deploy to Netlify
         if: ${{ env.NETLIFY_AUTH_TOKEN != '' }}
-        run: npx --yes netlify-cli@latest deploy --prod --dir=dist --functions=netlify/functions --site=5586ac59-7a4c-415b-b7bb-a795b9f9047e
+        run: npx --yes netlify-cli@latest build && npx --yes netlify-cli@latest deploy --prod --dir=dist --site=5586ac59-7a4c-415b-b7bb-a795b9f9047e
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
