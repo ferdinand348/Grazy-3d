@@ -1,3 +1,4 @@
+declare const Netlify: { env: { get(name: string): string | undefined } };
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 
