@@ -292,7 +292,7 @@ document.querySelectorAll<HTMLButtonElement>('.filter').forEach(button=>button.a
  button.classList.add('active');button.setAttribute('aria-pressed','true');filter();
 }));
 function filter(){
- const category=$('.filter.active')?.dataset.filter||'all';const query=normalize($('#search').value);const cards=[...$('.products').querySelectorAll<HTMLElement>('article')];const sort=($('#sort-products') as HTMLSelectElement).value;
+ const category=$('.filter.active')?.dataset.filter||'all';const query=normalize(($('#search') as HTMLInputElement).value);const cards=[...$('.products').querySelectorAll<HTMLElement>('article')];const sort=($('#sort-products') as HTMLSelectElement).value;
  cards.forEach(card=>{const p=catalog.find(x=>x.id===card.querySelector<HTMLElement>('[data-product]')?.dataset.product);const cat=card.dataset.category||'';const text=p?[p.name,p.category,p.description,...p.tags].join(' '):'';card.hidden=!((category==='all'||category===cat)&&(!query||normalize(text).includes(query)))});
  cards.sort((a,b)=>{if(sort==='name')return(a.dataset.name||'').localeCompare(b.dataset.name||'','de');return Number(a.dataset.originalOrder)-Number(b.dataset.originalOrder)});cards.forEach(c=>$('.products').append(c));
  const shown=cards.filter(c=>!c.hidden).length;$('#result-count').textContent=shown+' Produkte gefunden';$('#empty').hidden=shown>0;
