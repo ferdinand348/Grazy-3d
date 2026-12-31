@@ -431,7 +431,7 @@ function renderManagerRequests(items: any[]){
      const bytes=new Uint8Array(binary.length);
      for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
      const url=URL.createObjectURL(new Blob([bytes],{type:response.data.fileType||'application/octet-stream'}));
-     const link=document.createElement('a');link.href=url;link.download=response.data.fileName||'3d-druck-datei';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+     const link=document.createElement('a');link.href=url;link.download=response.data.fileName||'3d-druck-datei';document.body.append(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
     }catch(err){console.warn('manager file download failed',err);message('Die Datei konnte nicht geladen werden. Bitte erneut anmelden.')}
     finally{download.disabled=false}
    });
