@@ -418,13 +418,23 @@ function renderManagerRequests(items: any[]){
   description.className='manager-request-description';
   description.textContent=item.description||'Keine Beschreibung';
   card.append(heading,emailLink,details,description);
-  if(typeof item.fileUrl==='string'&&(item.fileUrl.startsWith('https://')||item.fileUrl.startsWith('data:'))){
-   const download=document.createElement('a');
+  if(item.fileName){
+   const download=document.createElement('button');
    download.className='manager-download';
-   download.href=item.fileUrl;
-   download.target='_blank';
-   download.rel='noopener noreferrer';
-   download.textContent='Datei herunterladen: '+(item.fileName||'3D-Datei')+' ↗';
+   download.type='button';
+   download.textContent='Datei herunterladen: '+item.fileName+' ↗';
+   download.addEventListener('click',async()=>{
+    download.disabled=true;
+    try{
+     const response=await api.post('/api/manager/file',{code:managerCode,id:item.id});
+     const binary=atob(response.data.fileContent);
+     const bytes=new Uint8Array(binary.length);
+     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+     const url=URL.createObjectURL(new Blob([bytes],{type:response.data.fileType||'application/octet-stream'}));
+     const link=document.createElement('a');link.href=url;link.download=response.data.fileName||'3d-druck-datei';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+    }catch(err){console.warn('manager file download failed',err);message('Die Datei konnte nicht geladen werden. Bitte erneut anmelden.')}
+    finally{download.disabled=false}
+   });
    card.append(download);
   }else{
    const noFile=document.createElement('small');
