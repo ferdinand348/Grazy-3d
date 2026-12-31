@@ -1,0 +1,99 @@
+[
+  {
+    "name": "Shop zeigt ausschließlich Fidget Toys mit Preisen",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "Fidget-Toy-Katalog",
+      "52 kaufbare Produkte",
+      "Produktpreise",
+      "keine Drucker oder Dekoprodukte"
+    ],
+    "description": "Prüft, dass der Shop nur Fidget Toys und deren feste Europreise anzeigt.",
+    "steps": [
+      "Startseite öffnen",
+      "Alle Produkte im Shop anzeigen",
+      "Produktnamen und Preise prüfen"
+    ],
+    "expected": "Der Katalog zeigt 52 Fidget Toys mit Europreisen und keine Drucker oder Dekoartikel."
+  },
+  {
+    "name": "Kategoriefilter und Suche funktionieren mobil",
+    "viewport": "mobile",
+    "covers": [
+      "responsiver Katalog",
+      "Fidget-Cube-Filter",
+      "Spinner-Filter",
+      "Produktsuche"
+    ],
+    "description": "Prüft die Produktfilter und Suche auf einem Smartphone.",
+    "steps": [
+      "Shop auf einem mobilen Bildschirm öffnen",
+      "Fidget Cubes auswählen",
+      "Nach Spinner suchen",
+      "Filter auf Alle Fidget Toys zurücksetzen"
+    ],
+    "expected": "Filter und Suche zeigen passende Produkte und lassen sich wieder zurücksetzen."
+  },
+  {
+    "name": "Warenkorb bleibt nach Neuladen erhalten",
+    "viewport": "desktop",
+    "covers": [
+      "Produktdetail-Aktion",
+      "Warenkorb",
+      "Mengensteuerung",
+      "lokale Warenkorb-Persistenz",
+      "Gesamtbetrag"
+    ],
+    "description": "Prüft, dass Artikel, Mengen und Gesamtbetrag nach einem Neuladen erhalten bleiben.",
+    "steps": [
+      "Ein Fidget Toy öffnen",
+      "In den Warenkorb legen",
+      "Menge einmal erhöhen",
+      "Seite neu laden und Warenkorb öffnen"
+    ],
+    "expected": "Produkt, Menge und berechneter Gesamtbetrag bleiben nach dem Neuladen erhalten."
+  },
+  {
+    "name": "Stripe-Checkout-Fehler wird verständlich angezeigt",
+    "viewport": "desktop",
+    "covers": [
+      "Stripe Checkout Session",
+      "serverseitige Preisprüfung",
+      "sichtbare Checkout-Fehlerbehandlung"
+    ],
+    "description": "Prüft, dass ein fehlgeschlagener Checkout sichtbar gemeldet wird und der Warenkorb erhalten bleibt.",
+    "qa_faults": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "status": 503,
+        "body_json": {
+          "error": "simulated_stripe_failure"
+        }
+      }
+    ],
+    "steps": [
+      "Ein Fidget Toy in den Warenkorb legen",
+      "Warenkorb öffnen und Sicher bezahlen auswählen"
+    ],
+    "expected": "Eine verständliche Fehlermeldung erscheint und der Artikel bleibt im Warenkorb."
+  },
+  {
+    "name": "Individuelle Druckanfrage bleibt funktionsfähig",
+    "viewport": "mobile",
+    "covers": [
+      "Kontaktformular",
+      "Pflichtfeldvalidierung",
+      "Anfrage-API",
+      "Owner-Benachrichtigung für Anfragen"
+    ],
+    "description": "Prüft, dass das separate Kontaktformular weiterhin Anfragen übermittelt.",
+    "steps": [
+      "Leeres Formular absenden und Validierung prüfen",
+      "Name, gültige E-Mail und Projektbeschreibung eintragen",
+      "Formular absenden"
+    ],
+    "expected": "Leere Pflichtfelder werden abgelehnt; eine gültige Anfrage wird gespeichert und bestätigt."
+  }
+]

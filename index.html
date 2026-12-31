@@ -1,88 +1,140 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>APEX GP — Formula 1 Racing</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
-:root{--lime:#d8ff36;--red:#ff3d32;--ink:#080b0e;--glass:#080d12dd}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10171b;color:#f5f6f2;font-family:'IBM Plex Mono',monospace}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:20px;left:24px;display:flex;align-items:flex-start;gap:14px}.mark{font:900 39px/.75 'Barlow Condensed';letter-spacing:-1px}.mark i{font-style:normal;color:var(--lime)}.sub{font-size:9px;letter-spacing:2px;color:#c1c8c8;margin-top:5px}.live{margin-top:5px;padding:5px 8px;background:var(--red);font-size:9px;font-weight:700;letter-spacing:1px}.telemetry{position:absolute;top:18px;right:22px;text-align:right}.speed{font:900 clamp(48px,7vw,78px)/.8 'Barlow Condensed';font-variant-numeric:tabular-nums}.speed small{font:700 12px 'IBM Plex Mono';color:var(--lime);margin-left:5px}.gear{font:800 16px 'Barlow Condensed';color:var(--lime);margin-top:8px}.timing{position:absolute;left:22px;bottom:20px;display:flex;gap:2px;align-items:end}.tile{background:var(--glass);border-top:2px solid #59636a;padding:10px 13px;min-width:94px}.tile label{display:block;color:#9da8ad;font-size:8px;letter-spacing:1px;margin-bottom:5px}.tile strong{font:800 24px 'Barlow Condensed';font-variant-numeric:tabular-nums}.tile.highlight{border-color:var(--lime)}.tile.highlight strong{color:var(--lime)}.right-bottom{position:absolute;right:22px;bottom:20px;text-align:right;color:#c6cdcf;font-size:9px;line-height:2;text-shadow:0 2px 6px #000}.right-bottom b{color:var(--lime)}#message{position:absolute;left:50%;top:23%;transform:translateX(-50%);font:900 clamp(34px,6vw,66px)/.9 'Barlow Condensed';letter-spacing:2px;text-align:center;text-shadow:0 4px 20px #000;white-space:pre-line}#message span{display:block;color:var(--lime);font:600 10px 'IBM Plex Mono';letter-spacing:2px;margin-top:12px}
-#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(90deg,#05090df5 0%,#071016c9 52%,#07101638 100%),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85') center/cover;background-color:#10191f}#intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 55%,#c7ff3514,transparent 42%)}.intro-card{position:relative;width:min(670px,calc(100% - 34px));margin-left:clamp(0px,7vw,100px);padding:clamp(24px,5vw,54px);background:#080e13e8;border:1px solid #ffffff24;box-shadow:0 28px 100px #000a}.eyebrow{font-size:9px;color:var(--lime);letter-spacing:3px}.intro-card h1{font:900 clamp(70px,13vw,136px)/.72 'Barlow Condensed';letter-spacing:-4px;margin:27px 0 22px}.intro-card h1 em{font-style:normal;color:var(--lime)}.intro-card p{max-width:470px;color:#aeb9bd;font-size:10px;line-height:2}.intro-card button{margin-top:17px;border:0;background:var(--lime);color:#10150b;padding:15px 25px;font:700 10px 'IBM Plex Mono';letter-spacing:1px;cursor:pointer}.intro-card button:hover{background:#fff}.keys{display:flex;gap:7px;flex-wrap:wrap;margin-top:24px}.keys span{border:1px solid #536067;padding:7px 9px;color:#d9e0e1;font-size:8px}.keys b{color:var(--lime)}#countdown{position:fixed;inset:0;z-index:4;display:none;place-items:center;background:#05090b55;font:900 150px 'Barlow Condensed';color:var(--lime);text-shadow:0 8px 35px #000}
-@media(max-width:600px){.top{top:12px;left:12px}.mark{font-size:30px}.telemetry{right:12px;top:12px}.speed{font-size:48px}.timing{left:8px;bottom:8px;gap:1px}.tile{min-width:66px;padding:7px}.tile strong{font-size:19px}.tile label{font-size:7px}.right-bottom{right:9px;bottom:9px;font-size:8px}.intro-card{margin:0}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f0a44b" />
+  <meta name="description" content="Entdecke 3D-gedruckte Fidget Toys, bewegliche Figuren, Spinner und Deko bei Grazy 3D. Individuelle Druckideen unverbindlich anfragen." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://grazy3d-shop-hdnqgb.v2.appdeploy.ai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Grazy 3D" />
+  <meta property="og:title" content="Grazy 3D — Dinge, die anders sind." />
+  <meta property="og:description" content="3D-gedruckte Fidget Toys, bewegliche Figuren und individuelle Druckideen." />
+  <meta property="og:url" content="https://grazy3d-shop-hdnqgb.v2.appdeploy.ai/" />
+  <meta name="twitter:card" content="summary" />
+  <title>Grazy 3D – 3D-Druck mit Charakter | Fidget Toys & Flexi Figuren</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Grazy 3D","url":"https://grazy3d-shop-hdnqgb.v2.appdeploy.ai/","inLanguage":"de-DE","description":"3D-gedruckte Fidget Toys, bewegliche Figuren, Deko und individuelle Druckideen."}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%276%27 fill=%27%23171914%27/%3E%3Ctext x=%2750%25%27 y=%2753%25%27 text-anchor=%27middle%27 dominant-baseline=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2740%27 fill=%27%23d5fa4c%27%3EG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 </head>
 <body>
-<div id="hud">
- <div class="top"><div><div class="mark">APEX<i>GP</i></div><div class="sub">FORMULA 1 STYLE RACING / GRAND PRIX</div></div><div class="live">● LIVE</div></div>
- <div class="telemetry"><div class="speed" id="speed">000<small>KM/H</small></div><div class="gear" id="gear">GEAR 1　·　DRS OFF</div></div>
- <div class="timing">
-  <div class="tile highlight"><label>LAP</label><strong id="lap">01 / 03</strong></div>
-  <div class="tile"><label>POSITION</label><strong id="position">P 1 / 6</strong></div>
-  <div class="tile"><label>LAST LAP</label><strong id="last">--:--.---</strong></div>
-  <div class="tile"><label>BEST LAP</label><strong id="best">--:--.---</strong></div>
- </div>
- <div class="right-bottom"><b>W / ↑</b> THROTTLE　 <b>S / ↓</b> BRAKE<br><b>A D / ← →</b> STEER　 <b>SPACE</b> HANDBRAKE<br><b>R</b> RESET　 <b>V</b> CAMERA</div>
- <div id="message"> </div>
-</div>
-<div id="countdown">3</div>
-<div id="intro"><div class="intro-card"><div class="eyebrow">APEX MOTORSPORT PRESENTS · SEASON 2026</div><h1>FULL<br><em>THROTTLE.</em></h1><p>Forget the city. This is a purpose-built Grand Prix circuit: fast sweepers, hard braking zones, kerbs, barriers, pit buildings and a full grid of rival cars. Three laps. One winner.</p><button id="start">START GRAND PRIX ↗</button><div class="keys"><span><b>W / ↑</b> ACCELERATE</span><span><b>S / ↓</b> BRAKE</span><span><b>A / D</b> STEER</span><span><b>SPACE</b> HANDBRAKE</span></div></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
-import * as THREE from 'three';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb1bd);scene.fog=new THREE.Fog(0x9bb1bd,170,650);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1200);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xdcecff,0x354238,2.1));
-const sun=new THREE.DirectionalLight(0xffedcf,3.0);sun.position.set(-110,170,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-180,right:180,top:180,bottom:-180,near:1,far:420});sun.shadow.bias=-.00025;scene.add(sun);
-const mat=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const grass=mat(0x3e5947,.98),road=mat(0x24292d,.96),kerbRed=mat(0xe83e36,.7),kerbWhite=mat(0xf0eee4,.75),barrier=mat(0xeeeeeb,.58),dark=mat(0x11171b,.5),carbon=mat(0x171d22,.38,.45),glass=mat(0x10232d,.18,.7),lime=mat(0xd8ff36,.32,.25),rubber=mat(0x080a0c,.95),metal=mat(0x737d83,.38,.7);
-function box(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function cyl(parent,r1,r2,h,m,x,y,z,seg=12){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-let seed=78312;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-const ground=box(scene,1100,1,1000,grass,0,-1.2,0); 
-// A flowing, closed Grand Prix circuit with a technical infield and two fast sweepers.
-const pts=[[-112,-82],[-75,-116],[-18,-126],[48,-118],[105,-88],[130,-42],[118,5],[84,30],[99,72],[73,111],[22,124],[-24,108],[-57,73],[-93,62],[-125,25],[-119,-18],[-88,-42],[-54,-29],[-30,4],[5,18],[36,-2],[31,-42],[-2,-65],[-54,-61]];
-const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],0,p[1])),true,'catmullrom',.16);
-const N=900, samples=curve.getPoints(N), roadWidth=15;
-function ribbon(points,width,y,material){const v=[],ind=[];for(let i=0;i<points.length;i++){const p=points[i],prev=points[(i-1+points.length)%points.length],next=points[(i+1)%points.length];let dx=next.x-prev.x,dz=next.z-prev.z,L=Math.hypot(dx,dz)||1;const nx=dz/L,nz=-dx/L;v.push(p.x+nx*width/2,y,p.z+nz*width/2,p.x-nx*width/2,y,p.z-nz*width/2);if(i){let k=(i-1)*2;ind.push(k,k+1,k+2,k+1,k+3,k+2)}}let k=(points.length-1)*2;ind.push(k,k+1,0,k+1,1,0);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ind);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.material.side=THREE.DoubleSide;mesh.receiveShadow=true;scene.add(mesh);return mesh}
-ribbon(samples,roadWidth,.03,road);
-function offsetPath(dist){return samples.map((p,i)=>{const a=samples[(i-1+N)%N],b=samples[(i+1)%N],dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz);return new THREE.Vector3(p.x+dz/L*dist,0,p.z-dx/L*dist)})}
-const left=offsetPath(roadWidth/2+1.35),right=offsetPath(-roadWidth/2-1.35);
-ribbon(left,2.7,.07,kerbRed);ribbon(right,2.7,.07,kerbWhite);
-for(let i=0;i<N;i+=5){const p=samples[i],a=samples[(i+1)%N];let dx=a.x-p.x,dz=a.z-p.z,L=Math.hypot(dx,dz),nx=dz/L,nz=-dx/L;for(const s of [-1,1]){const x=p.x+nx*s*12.1,z=p.z+nz*s*12.1;const b=box(scene,.48,1.05,.48,barrier,x,.65,z);b.rotation.y=-Math.atan2(dx,dz)}}
-for(let i=0;i<N;i+=18){const p=samples[i],a=samples[(i+1)%N],dx=a.x-p.x,dz=a.z-p.z,L=Math.hypot(dx,dz),nx=dz/L,nz=-dx/L;for(const s of [-1,1])box(scene,.18,.12,1.8,s===1?kerbRed:kerbWhite,p.x+nx*s*7.9,.13,p.z+nz*s*7.9)}
-// Track markings: start/finish line, grid boxes, pit lane and braking boards.
-const startP=curve.getPointAt(0),startTan=curve.getTangentAt(0),startAngle=Math.atan2(startTan.x,startTan.z);
-for(let i=-7;i<=7;i++){const stripe=box(scene,.95,.035,.9,i%2?dark:kerbWhite,startP.x+Math.cos(startAngle)*i*.95,.09,startP.z-Math.sin(startAngle)*i*.95);stripe.rotation.y=startAngle}
-for(let j=0;j<6;j++){const p=curve.getPointAt(.018+j*.013);const t=curve.getTangentAt(.018+j*.013);const x=p.x-t.x*5,z=p.z-t.z*5;const g=box(scene,3.2,.045,5.2,mat(0x69757a),x,.11,z);g.rotation.y=Math.atan2(t.x,t.z)}
-for(let i=0;i<3;i++){const p=curve.getPointAt(.12+i*.045),t=curve.getTangentAt(.12+i*.045);const sign=box(scene,.22,4,.22,barrier,p.x-t.z*15,2,p.z+t.x*15);box(scene,2.6,.7,.15,dark,p.x-t.z*15,3.4,p.z+t.x*15);}
-// Grandstands with repeated seats, steel trusses and pit complex.
-function grandstand(center,angle,length){const g=new THREE.Group();g.position.copy(center);g.rotation.y=angle;scene.add(g);for(let row=0;row<8;row++){const y=1+row*.72,z=row*.72;box(g,length,.48,1.0,mat(row%2?0x273b4b:0x344c5d),0,y,z);for(let x=-length/2+1;x<length/2;x+=2.2){box(g,.75,.3,.62,mat([0xd63e35,0xe9e8dd,0x263e63,0xd4b62c][Math.floor(rnd()*4)]),x,y+.38,z-.15)}}for(let x=-length/2;x<=length/2;x+=length/8){box(g,.22,7,.22,metal,x,2.5,-1.5)}box(g,length+2,.45,2,mat(0x1b252c),0,7,-1.5);return g}
-grandstand(new THREE.Vector3(-15,0,-148),0,105);grandstand(new THREE.Vector3(145,0,45),Math.PI/2,75);grandstand(new THREE.Vector3(-143,0,8),Math.PI/2,62);
-for(let i=0;i<9;i++){const x=-105+i*26;box(scene,22,6,9,mat(0x66747a),x,3,150);box(scene,22,.45,9,mat(0x1d282e),x,6.1,150);for(let k=0;k<4;k++)box(scene,3,.18,.3,lime,x-8+k*5,4.5,145)}
-// Distant hills, trees and paddock structures make the track read as a race venue.
-for(let i=0;i<120;i++){let x=(rnd()-.5)*430,z=(rnd()-.5)*390;if(Math.abs(x)<150&&Math.abs(z)<140)continue;const trunk=cyl(scene,.25,.4,2.4,mat(0x493b2c),x,1.2,z,7);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7+rnd()*2,1),mat([0x294638,0x34563b,0x496b48][i%3]));crown.position.set(x,3.1+rnd()*2,z);scene.add(crown)}
-// Formula car constructor: low carbon monocoque, open wheels, wings, suspension and helmet.
-function makeF1(team,x,z,heading=0){const g=new THREE.Group();const paint=mat(team,.25,.48),accent=mat(0xe9ece9,.28,.35);box(g,1.18,.48,3.35,paint,0,.62,-.05);box(g,.84,.3,1.5,carbon,0,.82,-.05);const nose=new THREE.Mesh(new THREE.ConeGeometry(.42,2.2,4),paint);nose.rotation.x=Math.PI/2;nose.position.set(0,.63,2.55);g.add(nose);box(g,1.95,.16,.42,carbon,0,.47,3.55);box(g,2.3,.14,.48,paint,0,.45,-2.05);box(g,1.75,.12,.32,carbon,0,1.08,-1.15);for(const xx of [-.85,.85])for(const zz of [-1.25,1.15]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.49,.49,.32,24),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(xx,.52,zz);g.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.34,16),team===0xd8ff36?lime:metal);hub.rotation.z=Math.PI/2;hub.position.set(xx,.52,zz);g.add(hub);box(g,.11,.11,.8,metal,xx*.55,.54,zz)}const halo=new THREE.TorusGeometry(.48,.065,8,24,Math.PI);const h=new THREE.Mesh(halo,metal);h.position.set(0,1.12,.15);h.rotation.z=Math.PI;g.add(h);const helmet=new THREE.Mesh(new THREE.SphereGeometry(.31,18,14),mat(0xf2f1e8,.25,.2));helmet.position.set(0,1.22,-.05);g.add(helmet);const visor=box(g,.48,.12,.18,glass,0,1.23,.22);g.position.set(x,.12,z);g.rotation.y=heading;scene.add(g);return g}
-const colors=[0xd8ff36,0xe83e36,0x2466d8,0xf1f0e9,0x20a77a,0xe68c2c];
-const grid=curve.getPointAt(.006);const tangent=curve.getTangentAt(.006);const baseHeading=Math.atan2(tangent.x,tangent.z);
-const cars=[];for(let i=0;i<6;i++){const p=curve.getPointAt(.006-i*.004);const t=curve.getTangentAt(.006-i*.004);const offset=(i%2?2.4:-2.4);const x=p.x+t.z*offset,z=p.z-t.x*offset;const g=makeF1(colors[i],x,z,Math.atan2(t.x,t.z));cars.push({g,ai:i!==0,progress:.006-i*.004,speed:0,offset,lap:0})}
-const player=cars[0];let speed=0,heading=baseHeading,steer=0,lap=1,lastLap=null,bestLap=null,lapStart=performance.now(),raceStarted=false,finished=false,view=0,keys={};let raceTime=0;
-function nearestProgress(pos){let best=1e9,idx=0;for(let i=0;i<N;i+=3){const d=pos.distanceToSquared(samples[i]);if(d<best){best=d;idx=i}}return idx/N}
-function format(ms){if(ms==null)return'--:--.---';let m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,th=Math.floor(ms%1000);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(th).padStart(3,'0')}
-function updateHud(){document.querySelector('#speed').innerHTML=String(Math.round(Math.abs(speed)*3.6)).padStart(3,'0')+'<small>KM/H</small>';document.querySelector('#gear').textContent='GEAR '+Math.max(1,Math.min(8,Math.floor(Math.abs(speed)/8)+1))+'　·　DRS '+(Math.abs(speed)>48?'AVAILABLE':'OFF');document.querySelector('#lap').textContent=String(lap).padStart(2,'0')+' / 03';const rank=1+cars.filter(c=>c!==player&&c.progress>player.progress).length;document.querySelector('#position').textContent='P '+rank+' / 6';document.querySelector('#last').textContent=format(lastLap);document.querySelector('#best').textContent=format(bestLap)}
-function resetCar(){const p=curve.getPointAt(player.progress),t=curve.getTangentAt(player.progress);player.g.position.set(p.x,.12,p.z);heading=Math.atan2(t.x,t.z);player.g.rotation.y=heading;speed=0}
-addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='KeyR')resetCar();if(e.code==='KeyV')view=1-view});addEventListener('keyup',e=>keys[e.code]=false);
-function startRace(){document.querySelector('#intro').style.display='none';const cd=document.querySelector('#countdown');cd.style.display='grid';let n=3;cd.textContent=n;const timer=setInterval(()=>{n--;cd.textContent=n>0?n:'GO!';if(n<0){clearInterval(timer);cd.style.display='none';raceStarted=true;lapStart=performance.now();document.querySelector('#message').textContent='RACE ON';setTimeout(()=>document.querySelector('#message').textContent='',1300)}},750)}
-document.querySelector('#start').addEventListener('click',startRace);
-function drive(dt){if(!raceStarted||finished)return;const throttle=keys.KeyW||keys.ArrowUp,brake=keys.KeyS||keys.ArrowDown,turn=(keys.KeyA||keys.ArrowLeft?-1:0)+(keys.KeyD||keys.ArrowRight?1:0);const grip=Math.max(.35,1-Math.abs(speed)/95);if(throttle)speed+=29*dt;if(brake)speed-=48*dt;if(keys.Space)speed*=Math.max(0,1-2.8*dt);speed*=Math.pow(.992,dt*60);speed=THREE.MathUtils.clamp(speed,-13,91);steer=THREE.MathUtils.damp(steer,turn,.09,dt);heading+=steer*dt*(.7+Math.min(Math.abs(speed)/32,1.9))*Math.sign(speed||1)*grip;player.g.position.x+=Math.sin(heading)*speed*dt;player.g.position.z+=Math.cos(heading)*speed*dt;player.g.rotation.y=heading;const p=nearestProgress(player.g.position);if(player.progress>.90&&p<.1&&speed>3){lap++;lastLap=performance.now()-lapStart;bestLap=bestLap==null?lastLap:Math.min(bestLap,lastLap);lapStart=performance.now();if(lap>3){finished=true;raceStarted=false;document.querySelector('#message').innerHTML='CHEQUERED FLAG<span>RACE COMPLETE · YOU MADE IT</span>'}else{document.querySelector('#message').innerHTML='LAP '+lap+'<span>KEEP PUSHING</span>';setTimeout(()=>document.querySelector('#message').textContent='',1200)}}player.progress=p;
-const near=curve.getPointAt(p);const dist=player.g.position.distanceTo(near);if(dist>roadWidth*.57){speed*=Math.pow(.91,dt*60)}if(dist>roadWidth*.95)speed*=Math.pow(.82,dt*60);
-for(let i=1;i<cars.length;i++){const c=cars[i];const target=(c.progress+(dt*(.025+i*.001)))%1;c.progress=target;const cp=curve.getPointAt(target),ct=curve.getTangentAt(target);const px=cp.x+ct.z*c.offset,pz=cp.z-ct.x*c.offset;c.g.position.lerp(new THREE.Vector3(px,.12,pz),Math.min(1,dt*7));c.g.rotation.y=Math.atan2(ct.x,ct.z)}
-updateHud()}
-function cameraUpdate(dt){const pos=player.g.position;const back=new THREE.Vector3(-Math.sin(heading),0,-Math.cos(heading));const desired=pos.clone().add(back.multiplyScalar(view?2.1:10)).add(new THREE.Vector3(0,view?1.5:5.1,0));camera.position.lerp(desired,1-Math.exp(-4.5*dt));const look=pos.clone().add(new THREE.Vector3(Math.sin(heading)*8,view?1.2:1.0,Math.cos(heading)*8));camera.lookAt(look)}
-let prev=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-prev)/1000);prev=now;drive(dt);cameraUpdate(dt);renderer.render(scene,camera)}requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-updateHud();
-</script>
+  <div class="announcement sale-announcement" role="region" aria-label="Neujahrsangebot"><span class="sale-kicker">GRAZY 3D · NEUJAHRS-SPECIAL</span><strong>20 % RABATT</strong><span class="sale-mainline">AUF ALLE FIDGET TOYS</span><span class="sale-deadline">NUR BIS 02.01.2027 · JETZT SPAREN</span></div>
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="Grazy 3D Startseite"><span class="logo-mark">G<span>3</span></span><span class="logo-word">GRAZY<span>3D</span></span></a>
+    <nav id="nav" aria-label="Hauptnavigation">
+      <a href="#shop">Fidget Shop</a><a href="#print-service">Druckservice</a><a href="#about" data-about-open>Über uns</a><a href="#contact">Kontakt</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="#shop">ENTDECKEN <span>↘</span></a>
+      <button id="open-cart" class="cart-button" type="button" aria-label="Warenkorb öffnen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.8h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><b id="cart-count">0</b></button>
+      <button id="menu" class="menu" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MEHR ALS NUR PLASTIK. EINE IDEE.</p>
+        <h1>KLEINE<br/><em>DINGE.</em><br/>GROSSE<br/><span>FREUDE.</span></h1>
+        <p class="hero-lead">Fidget Toys für deine Hände: drehen, klicken, bewegen und kurz abschalten. Entdecke unsere 3D-gedruckten Spielzeuge.</p>
+        <div class="hero-buttons"><a class="button button-lime" href="#shop">Kollektion entdecken <span>↘</span></a><a class="text-link" href="#custom">Eigene Idee? <span>↗</span></a></div>
+        <div class="hero-meta"><span><b>02</b> FIDGET TOYS</span><span><b>01</b> DEIN NEUES LIEBLINGSSTÜCK</span></div>
+      </div>
+      <div class="hero-stage" role="group" aria-label="Ausgewählte Produktfotos aus dem Internet">
+        <div class="hero-gallery" id="hero-gallery"></div>
+      </div>
+      <div class="hero-bottom"><span>FORM FOLLOWS FUN.</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="marquee" aria-label="Grazy 3D Produktwelten"><div>FIDGET & FUN <b>✳</b> CLICK • SPIN • REPEAT <b>✳</b> FIDGET & FUN <b>✳</b> CLICK • SPIN • REPEAT <b>✳</b></div></section>
+
+    <section class="print-service section-wrap" id="print-service">
+      <div class="print-service-intro">
+        <p class="eyebrow dark-eyebrow">01 / DEIN 3D-DRUCKSERVICE</p>
+        <h2>KEIN DRUCKER?<br/><em>KEIN PROBLEM.</em></h2>
+        <p>Du hast eine Idee oder eine fertige 3D-Datei, aber keinen eigenen Drucker? Wir übernehmen den Druck für dich und schicken dein fertiges Teil direkt zu dir nach Hause.</p>
+        <div class="print-steps">
+          <div><b>01</b><span><strong>Datei senden</strong><small>STL, 3MF, OBJ oder ZIP – oder beschreibe deine Idee.</small></span></div>
+          <div><b>02</b><span><strong>Angebot erhalten</strong><small>Wir prüfen Druckbarkeit, Material und Aufwand.</small></span></div>
+          <div><b>03</b><span><strong>Wir drucken & versenden</strong><small>Nach deiner Freigabe fertigen wir dein Teil und versenden es.</small></span></div>
+        </div>
+      </div>
+      <form id="print-request" class="print-request-card">
+        <div class="form-head"><span>DEIN DRUCKAUFTRAG</span><span>↗</span></div>
+        <label>DEIN NAME<input name="name" autocomplete="name" placeholder="Vor- und Nachname" required/></label>
+        <label>DEINE E-MAIL<input name="email" type="email" autocomplete="email" placeholder="name@beispiel.de" required/></label>
+        <div class="print-form-grid">
+          <label>MATERIAL<select name="material"><option value="PLA">PLA – Standard</option><option value="PETG">PETG – robuster</option><option value="TPU">TPU – flexibel</option><option value="Noch offen">Ich bin unsicher</option></select></label>
+          <label>FARBE<input name="color" placeholder="z. B. Schwarz, Lime …" required/></label>
+          <label>STÜCKZAHL<input name="quantity" type="number" min="1" max="100" value="1" required/></label>
+        </div>
+        <label>DATEI HOCHLADEN <span class="optional-label">OPTIONAL</span><input name="modelFile" id="model-file" type="file" accept=".stl,.3mf,.obj,.zip,model/stl,application/octet-stream" /><small class="field-help">STL, 3MF, OBJ oder ZIP · maximal 3 MB. Du kannst auch ohne Datei anfragen.</small></label>
+        <label>WAS SOLLEN WIR DRUCKEN?<textarea name="description" rows="4" placeholder="Maße, Link zur Datei, gewünschte Eigenschaften oder deine Idee …" required></textarea></label>
+        <label class="consent-line"><input name="consent" type="checkbox" required/><span>Ich bestätige, dass ich die Datei verwenden und drucken lassen darf.</span></label>
+        <button class="button button-dark" type="submit">Druckanfrage senden <span>↗</span></button>
+        <small class="form-footnote">Noch keine Zahlung: Wir prüfen deine Anfrage und senden dir zuerst ein individuelles Angebot.</small>
+      </form>
+    </section>
+
+    <section class="shop section-wrap" id="shop">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">01 / DIE KOLLEKTION</p><h2>FINDE DEIN<br/><em>NÄCHSTES DING.</em></h2></div><div class="heading-aside"><span class="heading-number">02</span><p>Besondere Ideen zum Entdecken.<br/>Such dir deinen Favoriten aus.</p></div></div>
+      <div class="catalog-bar">
+        <div class="filters" aria-label="Produktkategorien">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">Alle Fidget Toys</button>
+          <button class="filter" type="button" data-filter="fidget" aria-pressed="false">Fidget Cubes</button>
+          <button class="filter" type="button" data-filter="slider" aria-pressed="false">Spinner</button>
+        </div>
+        <div class="catalog-controls"><label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Was suchst du?" aria-label="Produkte suchen"/></label><label class="sort-wrap"><span>SORTIEREN</span><select id="sort-products" aria-label="Produkte sortieren"><option value="featured">Empfohlen</option><option value="name">Name A–Z</option></select></label></div>
+      </div>
+      <div class="catalog-info"><p id="result-count">Produkte werden geladen …</p><p>Sichere Zahlung über Stripe · Lieferadresse und Kontaktdaten werden beim Bezahlen abgefragt.</p></div>
+      <div class="products" aria-live="polite"></div>
+      <div class="catalog-status"><p id="empty" hidden>Hier ist gerade nichts zu finden. Versuch einen anderen Suchbegriff oder setz den Filter zurück.</p></div>
+      <div class="shop-footnote"><span>✳</span><p>Die Produktbilder sind externe Beispielaufnahmen und zeigen nicht zwingend exakt die spätere Ausführung von Grazy 3D. Bildquelle und Rechtehinweise sind je Artikel verlinkt; eine kommerzielle Nutzung der Fotos muss vorab mit dem Rechteinhaber geklärt werden. Preise sind unverbindliche Richtwerte.</p></div>
+    </section>
+
+    <section class="manifesto" id="about">
+      <div class="manifesto-mark">G<span>✳</span></div>
+      <div class="manifesto-copy"><p class="eyebrow">02 / WAS UNS ANTREIBT</p><h2>NICHT VON<br/>DER STANGE.<br/><em>VON DER IDEE.</em></h2><p>3D-Druck macht aus digitalen Formen echte Dinge. Wir mögen Objekte, die überraschen, in der Hand Spaß machen oder einfach ein bisschen mehr Charakter in den Alltag bringen.</p><a class="text-link light-link" href="#about" data-about-open>Mehr über Grazy 3D erfahren <span>↗</span></a></div>
+      <div class="manifesto-note"><span>THINK IT.</span><span>SHAPE IT.</span><span>PRINT IT.</span><b>GRAZY 3D®</b></div>
+    </section>
+
+    <section class="custom section-wrap" id="custom">
+      <div class="custom-copy"><p class="eyebrow dark-eyebrow">03 / DEIN WUNSCHDRUCK</p><h2>DU DENKST ES.<br/><em>WIR DRUCKEN'S.</em></h2><p>Eine bestimmte Farbe? Ein eigenes Design? Ein Ersatzteil oder eine ganz neue Idee? Schreib uns, was du vorhast. Wir prüfen, was machbar ist und melden uns persönlich.</p><div class="custom-points"><span><b>01</b> Idee beschreiben</span><span><b>02</b> Möglichkeit prüfen</span><span><b>03</b> Angebot erhalten</span></div></div>
+      <form id="inquiry" class="inquiry-card"><div class="form-head"><span>DEIN PROJEKT STARTET HIER</span><span>↗</span></div><label>DEIN NAME<input name="name" autocomplete="name" placeholder="Wie dürfen wir dich nennen?" required/></label><label>DEINE E-MAIL<input name="email" type="email" autocomplete="email" placeholder="name@beispiel.de" required/></label><label>DEINE IDEE<textarea id="idea" name="idea" rows="5" placeholder="Was möchtest du drucken lassen?" required></textarea></label><button class="button button-dark" type="submit">Anfrage abschicken <span>↗</span></button><small>Unverbindlich anfragen. Wir melden uns persönlich zurück.</small></form>
+    </section>
+
+    <section class="contact" id="contact"><div><p class="eyebrow">04 / LASS UNS REDEN</p><h2>GUTE IDEEN<br/><em>BEGINNEN MIT HALLO.</em></h2></div><a class="contact-arrow" href="#custom" aria-label="Kontaktformular öffnen">↗</a></section>
+  </main>
+
+  <footer class="site-footer"><a class="logo" href="#home"><span class="logo-mark">G<span>3</span></span><span class="logo-word">GRAZY<span>3D</span></span></a><p>3D-Druck mit Persönlichkeit.<br/><span>Ideen werden Objekte.</span></p><div class="footer-links"><a href="#shop">Kollektion</a><a href="#custom">Wunschdruck</a><a href="#contact">Kontakt</a><a href="#manager" id="manager-open">Manager</a></div><small>© 2026 GRAZY 3D · Alle Anfragen unverbindlich</small></footer>
+
+  <div id="shade" aria-hidden="true"></div>
+  <aside id="cart" aria-label="Anfragekorb" aria-modal="true"><div class="cart-head"><div><p class="eyebrow dark-eyebrow">DEINE AUSWAHL</p><h2>Warenkorb <span id="cart-count-label"></span></h2></div><button id="close-cart" type="button" aria-label="Anfragekorb schließen">✕</button></div><div id="cart-items"></div><div class="cart-bottom"><p>Gesamtbetrag <b id="total">—</b></p><button id="checkout" class="button button-dark" type="button" disabled>Sicher bezahlen <span>↗</span></button></div></aside>
+
+  <dialog id="product-detail"><button id="close-detail" class="dialog-close" type="button" aria-label="Details schließen">✕</button><div id="detail-art" class="detail-art"></div><div class="detail-copy"><p id="detail-category" class="eyebrow dark-eyebrow"></p><h2 id="detail-title"></h2><p id="detail-description"></p><strong id="detail-price">Preis auf Anfrage</strong><button id="detail-add" class="button button-dark" type="button">Zum Anfragekorb hinzufügen <span>↗</span></button></div></dialog>
+  <dialog id="about-page" class="about-page"><button id="close-about" class="dialog-close" type="button" aria-label="Über uns schließen">✕</button><div class="about-page-inner"><p class="eyebrow dark-eyebrow">GRAZY 3D / ÜBER UNS</p><p class="about-page-index">IDEEN WERDEN OBJEKTE.</p><h2>WIR MACHEN<br/><em>IDEEN GREIFBAR.</em></h2><p class="about-lead">Grazy 3D steht für kreative 3D-Druckideen, praktische Lösungen und kleine Dinge, die Freude machen.</p><div class="about-page-grid"><article><span>01 / NEUGIER</span><h3>Aus Ideen wird Form.</h3><p>Wir lieben es, digitale Entwürfe in echte Objekte zu verwandeln – vom kleinen Fidget Toy bis zum individuellen Druckprojekt.</p></article><article><span>02 / HANDWERK</span><h3>Mit Sorgfalt gedruckt.</h3><p>Jeder Druck beginnt mit einem Blick auf Datei, Material und Einsatz. Wir prüfen, was sinnvoll und machbar ist.</p></article><article><span>03 / MITEINANDER</span><h3>Deine Idee zählt.</h3><p>Du brauchst keinen eigenen Drucker. Schick uns deine Datei oder beschreibe deinen Wunsch – wir kümmern uns um den nächsten Schritt.</p></article></div><a class="button button-dark" href="#print-service" data-about-close>Dein Druckprojekt starten <span>↗</span></a></div></dialog>\n  <dialog id="order" class="order-dialog"><button id="close-order" class="dialog-close" type="button" aria-label="Fenster schließen">✕</button><div class="order-inner"><p class="eyebrow dark-eyebrow">GRAZY 3D / BESTELLANFRAGE</p><h2>DEINE <em>BESTELLUNG.</em></h2><p class="order-intro">Sende deine Auswahl unverbindlich ab. Wir prüfen die Verfügbarkeit und melden uns per E-Mail. Du bezahlst nicht online.</p><form id="order-form"><div class="order-summary" id="order-summary"></div><label>VOR- UND NACHNAME<input name="name" autocomplete="name" required placeholder="Vor- und Nachname"/></label><label>DEINE E-MAIL<input name="email" type="email" autocomplete="email" required placeholder="name@beispiel.de"/></label><label>TELEFON <span class="optional-label">OPTIONAL</span><input name="phone" type="tel" autocomplete="tel" placeholder="+49 …"/></label><label>LIEFERADRESSE<input name="address" autocomplete="street-address" required placeholder="Straße und Hausnummer"/></label><div class="order-form-grid"><label>PLZ<input name="postalCode" autocomplete="postal-code" required placeholder="PLZ"/></label><label>ORT<input name="city" autocomplete="address-level2" required placeholder="Ort"/></label></div><label class="consent-line"><input name="consent" type="checkbox" required/><span>Ich möchte diese Bestellung unverbindlich anfragen und weiß, dass noch keine Zahlung erfolgt.</span></label><button class="button button-dark" type="submit">Bestellanfrage senden ↗</button><small class="form-footnote">Noch keine Zahlung und kein verbindlicher Kaufabschluss. Wir melden uns zuerst persönlich.</small></form></div></dialog>
+  <dialog id="manager-dialog" class="manager-dialog" aria-labelledby="manager-title">
+    <button id="manager-close" class="dialog-close" type="button" aria-label="Manager schließen">✕</button>
+    <div class="manager-inner">
+      <p class="eyebrow dark-eyebrow">GRAZY 3D / INTERNER BEREICH</p>
+      <h2 id="manager-title">MANAGER<span> / DATEIEN</span></h2>
+      <p class="manager-intro">Hier findest du eingegangene 3D-Druckanfragen und kannst die hochgeladenen Dateien sicher öffnen.</p>
+      <form id="manager-login" class="manager-login">
+        <label for="manager-code">ZUGANGSCODE</label>
+        <input id="manager-code" type="password" inputmode="numeric" autocomplete="off" placeholder="Zugangscode eingeben" required/>
+        <button class="button button-dark" type="submit" id="manager-submit">Manager öffnen ↗</button>
+      </form>
+      <p id="manager-status" class="manager-status" role="status" aria-live="polite"></p>
+      <section id="manager-panel" class="manager-panel" hidden>
+        <div class="manager-panel-head"><h3>EINGEGANGENE DRUCKANFRAGEN</h3><button id="manager-refresh" type="button">Aktualisieren ↻</button></div>
+        <div id="manager-requests" class="manager-requests"></div>
+        <p class="manager-expiry">Download-Links sind aus Sicherheitsgründen zeitlich begrenzt. Mit „Aktualisieren“ erhältst du frische Links.</p>
+      </section>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.ts"></script>
 </body></html>

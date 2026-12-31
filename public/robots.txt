@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://grazy3d-shop-hdnqgb.v2.appdeploy.ai/sitemap.xml
