@@ -69,7 +69,7 @@ const internetPhotos:Record<string,string>={
  '3D_printed_flower_pots.jpg':'https://i.etsystatic.com/54578729/r/il/258df8/7011902191/il_1080xN.7011902191_df0s.jpg',
  'Orange 3D-printed vase with wilted flower.jpg':'https://vesselahome.com.au/cdn/shop/files/CaribeVase00044.jpg?v=1768213542'
 };
-const commons=(file:string)=>internetPhotos[file]||'';
+const commons=(file:string)=>internetPhotos[file]||(commonsPaths[file]?'https://upload.wikimedia.org/wikipedia/commons/'+commonsPaths[file]+'/'+encodeURIComponent(file):'');
 const products:Product[] = [
 {id:'p01',name:'Menger Sponge Puzzle',category:'Cubes',description:'Geometrisches 3D-Druck-Puzzle mit verschachtelter Würfelstruktur. Beispielaufnahme eines gedruckten Modells.',imageFile:'3D printed Menger Sponge CUBtEZ.jpg',price:0,tags:['würfel','puzzle','geometrisch']},
 {id:'p02',name:'3D Printed Robot',category:'Deko & mehr',description:'Gedruckte Roboterfigur als technisches Deko- und Sammlerobjekt. Details und Ausführung auf Anfrage.',imageFile:'3D Printed Robot.jpg',price:0,tags:['robot','figur','deko']},
