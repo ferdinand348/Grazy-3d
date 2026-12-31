@@ -1,27 +1,14 @@
-# Grazy 3D
+# Crazy 3D
 
-Static storefront built with Vite. The production API runs as Netlify Functions and stores private orders and print files in Netlify Blobs (EU region).
+Static storefront built with Vite and published using GitHub Pages.
 
-## Required Netlify environment variables
+## Publishing
+GitHub Actions runs the TypeScript check and Vite production build, then publishes the `dist` folder to GitHub Pages on pushes to `main`.
 
-Set these under **Project configuration → Environment variables**, with the **Functions/runtime** scope, then redeploy:
+In repository settings, set **Pages → Build and deployment → Source → GitHub Actions** if it is not already enabled. Add the custom domain `grazy3d.eu` in Pages settings and configure the DNS records GitHub provides.
 
-- `STRIPE_SECRET_KEY` — Stripe secret key (`sk_test_...` for tests, `sk_live_...` for real payments).
-- `STRIPE_WEBHOOK_SECRET` — signing secret for the Stripe webhook endpoint `https://YOUR-DOMAIN/api/stripe/webhook`.
-- `RESEND_API_KEY` — Resend API key for owner notification emails.
-- `OWNER_EMAIL` — inbox that receives orders and print requests.
-- `EMAIL_FROM` — verified sender, for example `Grazy 3D <bestellung@your-verified-domain>`.
-- `MANAGER_ACCESS_CODE` — private manager access code (set as a secret).
-- `SITE_URL` — public production URL, e.g. `https://grazy3d.eu`.
+## Contact and requests
+The static site opens the visitor's email application for order, custom project, and print requests. Update `CONTACT_EMAIL` in `src/main.ts` if the business contact address changes. Uploaded 3D files must be attached manually to the email.
 
-Do not commit secret values to GitHub. Stripe webhook events should include `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
-
-## Build
-
-```sh
-npm install
-npm run check
-npm run build
-```
-
-Netlify build settings are in `netlify.toml`. GitHub Actions runs the build and type-check on every push to `main`. To enable automatic production publishing, add a repository Actions secret named `NETLIFY_AUTH_TOKEN` (Netlify user settings → Applications → Personal access tokens). The workflow skips the deploy step until that secret exists.
+## Limitations
+There is no online payment, server-side order storage, or private manager dashboard. GitHub Pages is static hosting; it cannot securely store private uploads or protect manager data. Do not put secret keys or private customer information in this repository.
