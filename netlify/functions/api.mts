@@ -113,8 +113,8 @@ export default async function handler(req:Request,_context:Context){
   if(req.method==="POST"&&path.endsWith("/manager/requests")){
    if(!await managerOk(req,b.code))return json({error:env("MANAGER_ACCESS_CODE")?"Zugangscode falsch oder zu viele Versuche.":"Manager-Zugang ist nicht eingerichtet."},env("MANAGER_ACCESS_CODE")?401:503);
    const listed=await store.list({prefix:"print:"}),keys=listed.blobs.map(x=>x.key),requests:any[]=[];
-   for(const key of keys.slice(0,50)){const item=await store.get(key,{type:"json"}) as any;if(item)requests.push(item);}
-   requests.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));return json({requests});
+   for(const key of keys){const item=await store.get(key,{type:"json"}) as any;if(item)requests.push(item);}
+   requests.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));return json({requests:requests.slice(0,50)});
   }
   return json({error:"API-Endpunkt nicht gefunden."},404);
  }catch(e){console.error("Grazy 3D API error",e);const message=e instanceof Error?e.message:"Serverfehler.";const status=/ungültig|ungültige|leer|bitte|stückzahl|pflichtfelder|nicht bestätigt/i.test(message)?400:500;return json({error:message},status);}
