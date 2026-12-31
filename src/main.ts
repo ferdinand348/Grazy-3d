@@ -292,3 +292,54 @@ $('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('
 renderCatalog();
 drawCart();
 $('#open-cart').addEventListener('click',()=>setCartOpen(true));$('#close-cart').addEventListener('click',()=>setCartOpen(false));$('#shade').addEventListener('click',()=>setCartOpen(false));
+
+// Produktdetails, Warenkorb und Katalogsteuerung
+$('#detail-add').addEventListener('click',()=>{
+  if(!activeProduct)return;
+  update(activeProduct.id,1);
+  ($('#product-detail') as HTMLDialogElement).close();
+  setCartOpen(true);
+  message('Zum Warenkorb hinzugefügt.');
+});
+$('#close-detail').addEventListener('click',()=>{
+  ($('#product-detail') as HTMLDialogElement).close();
+  activeProduct=undefined;
+  history.replaceState({},'',window.location.pathname);
+  setProductMeta();
+});
+const applyCatalogControls=()=>{
+  const selected=document.querySelector<HTMLButtonElement>('.filter.active')?.dataset.filter||'all';
+  const term=normalize(($('#search') as HTMLInputElement).value);
+  let visible=0;
+  document.querySelectorAll<HTMLElement>('.products article').forEach(card=>{
+    const category=card.dataset.category||'';
+    const name=normalize(card.dataset.name||'');
+    const show=(selected==='all'||category===selected)&&name.includes(term);
+    card.hidden=!show;
+    if(show)visible++;
+  });
+  $('#result-count').textContent=visible+' von '+catalog.length+' Produkte';
+  $('#empty').hidden=visible!==0;
+};
+document.querySelectorAll<HTMLButtonElement>('.filter').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(item=>{
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed','false');
+    });
+    button.classList.add('active');
+    button.setAttribute('aria-pressed','true');
+    applyCatalogControls();
+  });
+});
+$('#search').addEventListener('input',applyCatalogControls);
+$('#sort-products').addEventListener('change',()=>{
+  const grid=$('.products');
+  const cards=[...grid.querySelectorAll<HTMLElement>('article')];
+  const mode=($('#sort-products') as HTMLSelectElement).value;
+  cards.sort((a,b)=>mode==='name'
+    ?(a.dataset.name||'').localeCompare(b.dataset.name||'','de')
+    :Number(a.dataset.originalOrder)-Number(b.dataset.originalOrder));
+  cards.forEach(card=>grid.append(card));
+  applyCatalogControls();
+});
