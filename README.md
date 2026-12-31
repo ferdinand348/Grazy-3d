@@ -24,4 +24,4 @@ npm run check
 npm run build
 ```
 
-Netlify build settings are in `netlify.toml`. GitHub Actions runs the build and type-check on every push to `main`.
+Netlify build settings are in `netlify.toml`. GitHub Actions runs the build and type-check on every push to `main`. To enable automatic production publishing, add a repository Actions secret named `NETLIFY_AUTH_TOKEN` (Netlify user settings → Applications → Personal access tokens). The workflow skips the deploy step until that secret exists.
