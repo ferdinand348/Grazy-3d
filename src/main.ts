@@ -418,7 +418,7 @@ function renderManagerRequests(items: any[]){
   description.className='manager-request-description';
   description.textContent=item.description||'Keine Beschreibung';
   card.append(heading,emailLink,details,description);
-  if(typeof item.fileUrl==='string'&&item.fileUrl.startsWith('https://')){
+  if(typeof item.fileUrl==='string'&&(item.fileUrl.startsWith('https://')||item.fileUrl.startsWith('data:'))){
    const download=document.createElement('a');
    download.className='manager-download';
    download.href=item.fileUrl;
