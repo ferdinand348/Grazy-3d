@@ -101,10 +101,18 @@ export default async function handler(req:Request,_context:Context){
    const name=clean(b.name,120),email=clean(b.email,180),idea=clean(b.idea,4000);if(!name||!validEmail(email)||!idea)return json({error:"Bitte fülle alle Felder korrekt aus."},400);
    const id="inq_"+crypto.randomUUID().replace(/-/g,"");await store.setJSON("inquiry:"+id,{id,name,email,idea,status:"new",createdAt:Date.now()});let emailSent=true;try{await mailOwner("Neue individuelle Grazy 3D-Anfrage",[["Name",name],["E-Mail",email],["Idee",idea]],email);}catch(e){emailSent=false;console.error(e);}return json({id,emailSent});
   }
+  if(req.method==="POST"&&path.endsWith("/manager/file")){
+   if(!await managerOk(req))return json({error:"Manager-Zugang fehlgeschlagen."},401);
+   const id=clean(b.id,100),item=await store.get("print:"+id,{type:"json"}) as any;
+   if(!item||!item.fileName)return json({error:"Datei nicht gefunden."},404);
+   const fileContent=await store.get("file:"+id);
+   if(!fileContent)return json({error:"Datei nicht gefunden."},404);
+   return json({fileName:item.fileName,fileType:item.fileType||"application/octet-stream",fileContent});
+  }
   if(req.method==="POST"&&path.endsWith("/manager/requests")){
    if(!await managerOk(req))return json({error:env("MANAGER_ACCESS_CODE")?"Zugangscode falsch oder zu viele Versuche.":"Manager-Zugang ist nicht eingerichtet."},env("MANAGER_ACCESS_CODE")?401:503);
    const listed=await store.list({prefix:"print:"}),keys=listed.blobs.map(x=>x.key),requests:any[]=[];
-   for(const key of keys.slice(0,50)){const item=await store.get(key,{type:"json"}) as any;if(!item)continue;let fileUrl="";if(item.fileName){const data=await store.get("file:"+item.id);if(data)fileUrl="data:"+item.fileType+";base64,"+data;}requests.push({...item,fileUrl});}
+   for(const key of keys.slice(0,50)){const item=await store.get(key,{type:"json"}) as any;if(item)requests.push(item);}
    requests.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));return json({requests});
   }
   return json({error:"API-Endpunkt nicht gefunden."},404);
