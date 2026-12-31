@@ -2,7 +2,7 @@ import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 
 type Item={id:string;name:string;price:number;quantity:number};
-const store=getStore("grazy3d-shop");
+const store=getStore("grazy3d-shop",{region:"eu-central-1"});
 const fidgetNames=[
 "Infinity Cube – Snap-Fit","Infinity Cube – Multicolor","Ultimate Folding Infinity Cube","Mini Pocket Infinity Cube","Print-in-Place Fidget Cube","Rounded Infinity Cube","Flexible-Hinge Infinity Cube","MegaClicker 9000","Compliant Clicker Keychain","Triple Rail Slider","Ultimate Multi-Action Fidget Cube","Textured Infinity Cube","Mini Pocket Cube 7g","Silent Fidget Cube – 6 Functions","Itty Bitty Slider Clicker","Magnetic Fidget Switch","Bistable Snap Clicker","Bike Chain Gear Fidget","Ball-Bearing Gear Spinner","Tri-Orbit Planetary Spinner","Helical Gear Spinner","Meshing Finger Gear Rings","Articulated Fidget Chain","Round Marble Maze","3×3 Fidget Maze Cube","Worry Stone – Smooth","Worry Stone – Textured","Square Frame Spinner","Gear Pencil Spinner","Magnetic Bug Spinner","Print-in-Place Hand Spinner","Wheel & Tire Spinner","Bolty Nut & Bolt Spinner","Ninja Star Gear Spinner","Ninja Star Spinner","Hexagon Gear Fidget","Donut Marble Keychain","Marble Loop Fidget","Race Wheel Clicky Spinner","Clover Magnetic Slider","Spade Magnetic Slider","Magnetic Slide Fidget","Hexagon Snap Slider","Multi-Action Grip Fidget","Magnetic Slider Spinner","Alpha 5-in-1 Fidget","Oreo Cookie Slider","Tako Sweet Clicker","Classic Slide Clicker","RushSlider Magnetic Fidget"];
 const products:Record<string,{name:string;price:number}>={p16:{name:"Fidget Cube 3",price:5.9},p18:{name:"Gyro Fidget Spinner",price:4.9}};
@@ -61,7 +61,7 @@ async function managerOk(req:Request){
  const old=await store.get(key,{type:"json"}) as any;if(old?.blockedUntil>now)return false;
  if(clean(body.code,100)===expected){await store.delete(key);return true;}
  const count=old?.startedAt&&now-old.startedAt<900000?Number(old.count||0)+1:1;
- await store.setJSON(key,{count,startedAt:old?.startedAt&&now-old.startedAt<900000?old.startedAt:now,blockedUntil:count>=5?now+900000:0},{expirationTtl:900});return false;
+ await store.setJSON(key,{count,startedAt:old?.startedAt&&now-old.startedAt<900000?old.startedAt:now,blockedUntil:count>=5?now+900000:0});return false;
 }
 export default async function handler(req:Request,_context:Context){
  const path=new URL(req.url).pathname.replace(/\/+$/,"");
