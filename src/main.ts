@@ -248,7 +248,9 @@ function drawCart(){
   const controls=document.createElement('div');controls.className='cart-controls';const minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','Menge verringern');minus.onclick=()=>update(p.id,-1);const plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','Menge erhöhen');plus.onclick=()=>update(p.id,1);controls.append(minus,plus);line.append(info,controls);list.append(line);
  });
  if(!count){const empty=document.createElement('p');empty.className='cart-empty';empty.textContent='Dein Warenkorb wartet auf das erste Lieblingsstück.';list.append(empty)}
- $('#cart-count').textContent=String(count);$('#cart-count-label').textContent=count?'('+count+' Artikel)':'';$('#total').textContent=count?euro(total):'—';$('#checkout').addEventListener('click',()=>{
+ $('#cart-count').textContent=String(count);$('#cart-count-label').textContent=count?'('+count+' Artikel)':'';$('#total').textContent=count?euro(total):'—';
+}
+$('#checkout').addEventListener('click',()=>{
   if(!cart.size)return;
   renderOrderSummary();
   ($('#order') as HTMLDialogElement).showModal();
