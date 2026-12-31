@@ -56,11 +56,11 @@ async function verifyWebhook(raw:string,sig:string){
  const bytes=new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(t+"."+raw))),hex=[...bytes].map(x=>x.toString(16).padStart(2,"0")).join("");
  if(!v1.some(x=>x===hex))throw new Error("Ungültige Webhook-Signatur.");
 }
-async function managerOk(req:Request){
+async function managerOk(req:Request,codeValue:unknown){
  const expected=env("MANAGER_ACCESS_CODE");if(!expected)return false;
- const body=await req.clone().json().catch(()=>({})) as any,ip=(req.headers.get("x-nf-client-connection-ip")||req.headers.get("x-forwarded-for")||"unknown").slice(0,100),key="manager-attempt:"+ip,now=Date.now();
+ const ip=(req.headers.get("x-nf-client-connection-ip")||req.headers.get("x-forwarded-for")||"unknown").slice(0,100),key="manager-attempt:"+ip,now=Date.now();
  const old=await store.get(key,{type:"json"}) as any;if(old?.blockedUntil>now)return false;
- if(clean(body.code,100)===expected){await store.delete(key);return true;}
+ if(clean(codeValue,100)===expected){await store.delete(key);return true;}
  const count=old?.startedAt&&now-old.startedAt<900000?Number(old.count||0)+1:1;
  await store.setJSON(key,{count,startedAt:old?.startedAt&&now-old.startedAt<900000?old.startedAt:now,blockedUntil:count>=5?now+900000:0});return false;
 }
@@ -103,7 +103,7 @@ export default async function handler(req:Request,_context:Context){
    const id="inq_"+crypto.randomUUID().replace(/-/g,"");await store.setJSON("inquiry:"+id,{id,name,email,idea,status:"new",createdAt:Date.now()});let emailSent=true;try{await mailOwner("Neue individuelle Grazy 3D-Anfrage",[["Name",name],["E-Mail",email],["Idee",idea]],email);}catch(e){emailSent=false;console.error(e);}return json({id,emailSent});
   }
   if(req.method==="POST"&&path.endsWith("/manager/file")){
-   if(!await managerOk(req))return json({error:"Manager-Zugang fehlgeschlagen."},401);
+   if(!await managerOk(req,b.code))return json({error:"Manager-Zugang fehlgeschlagen."},401);
    const id=clean(b.id,100),item=await store.get("print:"+id,{type:"json"}) as any;
    if(!item||!item.fileName)return json({error:"Datei nicht gefunden."},404);
    const fileContent=await store.get("file:"+id);
@@ -111,7 +111,7 @@ export default async function handler(req:Request,_context:Context){
    return json({fileName:item.fileName,fileType:item.fileType||"application/octet-stream",fileContent});
   }
   if(req.method==="POST"&&path.endsWith("/manager/requests")){
-   if(!await managerOk(req))return json({error:env("MANAGER_ACCESS_CODE")?"Zugangscode falsch oder zu viele Versuche.":"Manager-Zugang ist nicht eingerichtet."},env("MANAGER_ACCESS_CODE")?401:503);
+   if(!await managerOk(req,b.code))return json({error:env("MANAGER_ACCESS_CODE")?"Zugangscode falsch oder zu viele Versuche.":"Manager-Zugang ist nicht eingerichtet."},env("MANAGER_ACCESS_CODE")?401:503);
    const listed=await store.list({prefix:"print:"}),keys=listed.blobs.map(x=>x.key),requests:any[]=[];
    for(const key of keys.slice(0,50)){const item=await store.get(key,{type:"json"}) as any;if(item)requests.push(item);}
    requests.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));return json({requests});
