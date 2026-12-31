@@ -1,12 +1,6 @@
 import './styles.css';
-const api = {
-  async post(path: string, payload: unknown) {
-    const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data?.error || 'Die Anfrage ist fehlgeschlagen.');
-    return { data };
-  },
-};
+const CONTACT_EMAIL = 'kontakt@grazy3d.eu';
+function openEmail(subject:string, body:string){ window.location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body); }
 
 type Product = {
   id:string; name:string; category:string; description:string; image:string;
@@ -254,113 +248,31 @@ function drawCart(){
   const controls=document.createElement('div');controls.className='cart-controls';const minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','Menge verringern');minus.onclick=()=>update(p.id,-1);const plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','Menge erhöhen');plus.onclick=()=>update(p.id,1);controls.append(minus,plus);line.append(info,controls);list.append(line);
  });
  if(!count){const empty=document.createElement('p');empty.className='cart-empty';empty.textContent='Dein Warenkorb wartet auf das erste Lieblingsstück.';list.append(empty)}
- $('#cart-count').textContent=String(count);$('#cart-count-label').textContent=count?'('+count+' Artikel)':'';$('#total').textContent=count?euro(total):'—';($('#checkout') as HTMLButtonElement).disabled=!count;
- try{localStorage.setItem(CART_KEY,JSON.stringify([...cart.entries()]))}catch{}
-}
-function update(id:string,delta:number){const q=(cart.get(id)||0)+delta;if(q<1)cart.delete(id);else cart.set(id,q);drawCart()}
-function renderHeroGallery(){
- const host=$('#hero-gallery');host.replaceChildren();
- const picks=[
-  {id:'p16',label:'FIDGET CUBE'},
-  {id:'p18',label:'SPIN TO FOCUS'}
- ];
- picks.forEach((pick,index)=>{
-  const product=products.find(p=>p.id===pick.id);if(!product)return;
-  const card=document.createElement('article');card.className='hero-gallery-card gallery-card-'+(index+1);
-  const img=document.createElement('img');img.src=product.image;img.alt=product.name+' – Produktaufnahme';img.loading=index===0?'eager':'lazy';img.decoding='async';
-  img.onerror=()=>{card.classList.add('is-fallback');img.remove();const fallback=document.createElement('div');fallback.className='hero-gallery-fallback';fallback.textContent=product.name+' · Foto nicht erreichbar';card.prepend(fallback)};
-  const caption=document.createElement('div');caption.className='hero-gallery-caption';
-  const label=document.createElement('span');label.textContent=pick.label;
-  const name=document.createElement('strong');name.textContent=product.name;
-  const credit=document.createElement('a');credit.href=photoSources[product.imageFile]?.url||'#';credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent=(photoSources[product.imageFile]?.credit||'Fotoquelle')+' ↗';
-  caption.append(label,name,credit);card.append(img,caption);host.append(card);
+ $('#cart-count').textContent=String(count);$('#cart-count-label').textContent=count?'('+count+' Artikel)':'';$('#total').textContent=count?euro(total):'—';($('#checkout').addEventListener('click',()=>{
+  if(!cart.size)return;
+  renderOrderSummary();
+  ($('#order') as HTMLDialogElement).showModal();
+  setCartOpen(false);
  });
-}
-renderCatalog();
-renderHeroGallery();
-const initialProductId=new URLSearchParams(window.location.search).get('product');
-const initialProduct=catalog.find(p=>p.id===initialProductId);
-if(initialProduct)openProduct(initialProduct,false);else setProductMeta();
-window.addEventListener('popstate',()=>{
- const id=new URLSearchParams(window.location.search).get('product');
- const product=catalog.find(p=>p.id===id);
- if(product)openProduct(product,false);
- else{const dialog=$('#product-detail') as HTMLDialogElement;if(dialog.open)dialog.close();else setProductMeta()}
-});
-document.querySelectorAll<HTMLButtonElement>('.filter').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll<HTMLButtonElement>('.filter').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});
- button.classList.add('active');button.setAttribute('aria-pressed','true');filter();
-}));
-function filter(){
- const category=$('.filter.active')?.dataset.filter||'all';const query=normalize(($('#search') as HTMLInputElement).value);const cards=[...$('.products').querySelectorAll<HTMLElement>('article')];const sort=($('#sort-products') as HTMLSelectElement).value;
- cards.forEach(card=>{const p=catalog.find(x=>x.id===card.querySelector<HTMLElement>('[data-product]')?.dataset.product);const cat=card.dataset.category||'';const text=p?[p.name,p.category,p.description,...p.tags].join(' '):'';card.hidden=!((category==='all'||category===cat)&&(!query||normalize(text).includes(query)))});
- cards.sort((a,b)=>{if(sort==='name')return(a.dataset.name||'').localeCompare(b.dataset.name||'','de');return Number(a.dataset.originalOrder)-Number(b.dataset.originalOrder)});cards.forEach(c=>$('.products').append(c));
- const shown=cards.filter(c=>!c.hidden).length;$('#result-count').textContent=shown+' Produkte gefunden';$('#empty').hidden=shown>0;
-}
-$('#search').addEventListener('input',filter);$('#sort-products').addEventListener('change',filter);filter();
-$('#detail-add').addEventListener('click',()=>{
- if(!activeProduct)return;update(activeProduct.id,1);($('#product-detail') as HTMLDialogElement).close();setCartOpen(true);message(activeProduct.name+' wurde zum Anfragekorb hinzugefügt.');
-});
-$('#close-detail').addEventListener('click',()=>($('#product-detail') as HTMLDialogElement).close());
-$('#product-detail').addEventListener('close',()=>{
- if(new URLSearchParams(window.location.search).has('product'))history.replaceState(null,'',window.location.pathname);
- setProductMeta();
-});
-function setCartOpen(open:boolean){document.body.classList.toggle('cart-open',open);$('#open-cart').setAttribute('aria-expanded',String(open));if(open)$('#close-cart').focus();else $('#open-cart').focus()}
-$('#open-cart').addEventListener('click',()=>setCartOpen(true));$('#close-cart').addEventListener('click',()=>setCartOpen(false));$('#shade').addEventListener('click',()=>setCartOpen(false));
-function renderOrderSummary(){const host=$('#order-summary');host.replaceChildren();let total=0;cart.forEach((quantity,id)=>{const p=catalog.find(x=>x.id===id);if(!p)return;total+=salePrice(p.price)*quantity;const line=document.createElement('p');line.textContent=quantity+' × '+p.name+' — '+euro(salePrice(p.price)*quantity);host.append(line)});const sum=document.createElement('strong');sum.textContent='Voraussichtlicher Gesamtbetrag: '+euro(total);host.append(sum)}
-$('#checkout').addEventListener('click',async()=>{
- if(!cart.size)return;
- const button=$('#checkout') as HTMLButtonElement;
- button.disabled=true;button.textContent='Weiter zu Stripe …';
- try{
-  const response=await api.post('/api/checkout',{items:[...cart.entries()].map(([id,quantity])=>({id,quantity}))});
-  if(!response.data?.url)throw new Error('Stripe hat keinen Bezahl-Link geliefert.');
-  window.location.assign(response.data.url);
- }catch(err){
-  console.warn('Stripe checkout failed',err);
-  message('Bezahlung konnte nicht gestartet werden. Bitte versuche es später erneut.');
-  button.disabled=false;button.innerHTML='Sicher bezahlen <span>↗</span>';
- }
-});$('#close-order').addEventListener('click',()=>($('#order') as HTMLDialogElement).close());
-$('#order-form').addEventListener('submit',async e=>{e.preventDefault();if(!cart.size)return;const form=e.currentTarget as HTMLFormElement;const d=new FormData(form);const button=form.querySelector<HTMLButtonElement>('button[type=submit]');if(button){button.disabled=true;button.textContent='Wird gesendet …'}try{const response=await api.post('/api/orders/request',{name:String(d.get('name')),email:String(d.get('email')),phone:String(d.get('phone')),address:String(d.get('address')),postalCode:String(d.get('postalCode')),city:String(d.get('city')),items:[...cart.entries()].map(([id,quantity])=>({id,quantity}))});cart.clear();drawCart();form.reset();($('#order') as HTMLDialogElement).close();message(response.data?.emailSent===false?'Anfrage gespeichert, aber die E-Mail konnte nicht bestätigt werden. Bitte kontaktiere uns.':'Danke! Deine Bestellanfrage wurde gesendet. Wir melden uns per E-Mail.')}catch(err){console.warn('order request failed',err);message('Die Bestellanfrage konnte nicht gesendet werden. Bitte versuche es erneut.')}finally{if(button){button.disabled=false;button.textContent='Bestellanfrage senden ↗'}}});
-// Der Bezahlvorgang läuft sicher auf der gehosteten Stripe-Checkout-Seite.
-$('#inquiry').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget as HTMLFormElement;const d=new FormData(form);const b=form.querySelector<HTMLButtonElement>('button');if(b)b.disabled=true;try{await api.post('/api/inquiries',{name:String(d.get('name')),email:String(d.get('email')),idea:String(d.get('idea'))});form.reset();message('Danke! Deine Anfrage ist angekommen.')}catch{message('Anfrage fehlgeschlagen. Bitte erneut versuchen.')}finally{if(b)b.disabled=false}});
-
-$('#print-request').addEventListener('submit',async e=>{
- e.preventDefault();
- const form=e.currentTarget as HTMLFormElement;
- const d=new FormData(form);
- const button=form.querySelector<HTMLButtonElement>('button[type="submit"]');
- const file=d.get('modelFile') as File|null;
- if(file&&file.size>3*1024*1024){message('Die Datei darf maximal 3 MB groß sein.');return}
- if(button){button.disabled=true;button.textContent='Anfrage wird gesendet …'}
- try{
-  let fileContent='';
-  if(file&&file.size){
-   fileContent=await new Promise<string>((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>{const result=String(reader.result||'');resolve(result.includes(',')?result.split(',')[1]:result)};
-    reader.onerror=()=>reject(new Error('Datei konnte nicht gelesen werden.'));
-    reader.readAsDataURL(file);
-   });
-  }
-  await api.post('/api/print-requests',{
-   name:String(d.get('name')),email:String(d.get('email')),
-   material:String(d.get('material')),color:String(d.get('color')),
-   quantity:Number(d.get('quantity')),description:String(d.get('description')),
-   fileName:file&&file.size?file.name:'',fileContent,
-   fileType:file&&file.size?file.type||'application/octet-stream':''
-  });
-  form.reset();
-  message('Danke! Deine Druckanfrage ist angekommen. Wir melden uns mit einem Angebot.');
- }catch(err){
-  console.warn('print request failed',err);
-  message('Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.');
- }finally{if(button){button.disabled=false;button.textContent='Druckanfrage senden ↗'}}
-});
-
-const aboutDialog=$('#about-page') as HTMLDialogElement;
+ $('#close-order').addEventListener('click',()=>($('#order') as HTMLDialogElement).close());
+ $('#order-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!cart.size)return;
+  const d=new FormData(e.currentTarget as HTMLFormElement);
+  const items=[...cart.entries()].map(([id,quantity])=>{const p=catalog.find(x=>x.id===id);return quantity+' × '+(p?.name||id)+' ('+euro(p?salePrice(p.price):0)+')'}).join('\n');
+  const body=['Neue unverbindliche Bestellanfrage','','Name: '+d.get('name'),'E-Mail: '+d.get('email'),'Telefon: '+d.get('phone'),'Lieferadresse: '+d.get('address')+', '+d.get('postalCode')+' '+d.get('city'),'','Auswahl:',items,'','Bitte Verfügbarkeit und Gesamtpreis bestätigen.'].join('\n');
+  openEmail('Grazy 3D – Bestellanfrage',body);
+ });
+ $('#inquiry').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.currentTarget as HTMLFormElement);
+  openEmail('Grazy 3D – Individuelle Anfrage',['Name: '+d.get('name'),'E-Mail: '+d.get('email'),'','Idee:',String(d.get('idea'))].join('\n'));
+ });
+ $('#print-request').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.currentTarget as HTMLFormElement);const file=d.get('modelFile') as File|null;
+  const body=['Neue Druckanfrage','Name: '+d.get('name'),'E-Mail: '+d.get('email'),'Material: '+d.get('material'),'Farbe: '+d.get('color'),'Stückzahl: '+d.get('quantity'),'','Beschreibung:',String(d.get('description')),'','Datei: '+(file?.name||'Keine Datei'),'Falls eine Datei ausgewählt wurde, bitte vor dem Senden manuell an diese E-Mail anhängen.'].join('\n');
+  openEmail('Grazy 3D – Druckanfrage',body);
+ });
+ const aboutDialog=$('#about-page') as HTMLDialogElement;
 document.querySelectorAll<HTMLAnchorElement>('[data-about-open]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();aboutDialog.showModal()}));
 $('#close-about').addEventListener('click',()=>aboutDialog.close());
 document.querySelectorAll<HTMLAnchorElement>('[data-about-close]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();aboutDialog.close();document.querySelector('#print-service')?.scrollIntoView({behavior:'smooth'})}));
