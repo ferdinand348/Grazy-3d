@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>APEX GP — Formula Racing</title>
+<title>APEX GP — Formula 1 Racing</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 :root{--lime:#d8ff36;--red:#ff3d32;--ink:#080b0e;--glass:#080d12dd}
@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="hud">
- <div class="top"><div><div class="mark">APEX<i>GP</i></div><div class="sub">FORMULA RACING / WORLD SERIES</div></div><div class="live">● LIVE</div></div>
+ <div class="top"><div><div class="mark">APEX<i>GP</i></div><div class="sub">FORMULA 1 STYLE RACING / GRAND PRIX</div></div><div class="live">● LIVE</div></div>
  <div class="telemetry"><div class="speed" id="speed">000<small>KM/H</small></div><div class="gear" id="gear">GEAR 1　·　DRS OFF</div></div>
  <div class="timing">
   <div class="tile highlight"><label>LAP</label><strong id="lap">01 / 03</strong></div>
@@ -64,7 +64,7 @@ for(let i=0;i<9;i++){const x=-105+i*26;box(scene,22,6,9,mat(0x66747a),x,3,150);b
 // Distant hills, trees and paddock structures make the track read as a race venue.
 for(let i=0;i<120;i++){let x=(rnd()-.5)*430,z=(rnd()-.5)*390;if(Math.abs(x)<150&&Math.abs(z)<140)continue;const trunk=cyl(scene,.25,.4,2.4,mat(0x493b2c),x,1.2,z,7);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7+rnd()*2,1),mat([0x294638,0x34563b,0x496b48][i%3]));crown.position.set(x,3.1+rnd()*2,z);scene.add(crown)}
 // Formula car constructor: low carbon monocoque, open wheels, wings, suspension and helmet.
-function makeF1(team,x,z,heading=0){const g=new THREE.Group();const paint=mat(team,.25,.48),accent=mat(0xe9ece9,.28,.35);box(g,1.18,.48,3.35,paint,0,.62,-.05);box(g,.84,.3,1.5,carbon,0,.82,-.05);const nose=new THREE.Mesh(new THREE.ConeGeometry(.42,2.2,4),paint);nose.rotation.x=-Math.PI/2;nose.position.set(0,.63,2.55);g.add(nose);box(g,1.95,.16,.42,carbon,0,.47,3.55);box(g,2.3,.14,.48,paint,0,.45,-2.05);box(g,1.75,.12,.32,carbon,0,1.08,-1.15);for(const xx of [-.85,.85])for(const zz of [-1.25,1.15]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.49,.49,.32,24),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(xx,.52,zz);g.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.34,16),team===0xd8ff36?lime:metal);hub.rotation.z=Math.PI/2;hub.position.set(xx,.52,zz);g.add(hub);box(g,.11,.11,.8,metal,xx*.55,.54,zz)}const halo=new THREE.TorusGeometry(.48,.065,8,24,Math.PI);const h=new THREE.Mesh(halo,metal);h.position.set(0,1.12,.15);h.rotation.z=Math.PI;g.add(h);const helmet=new THREE.Mesh(new THREE.SphereGeometry(.31,18,14),mat(0xf2f1e8,.25,.2));helmet.position.set(0,1.22,-.05);g.add(helmet);const visor=box(g,.48,.12,.18,glass,0,1.23,.22);g.position.set(x,.12,z);g.rotation.y=heading;scene.add(g);return g}
+function makeF1(team,x,z,heading=0){const g=new THREE.Group();const paint=mat(team,.25,.48),accent=mat(0xe9ece9,.28,.35);box(g,1.18,.48,3.35,paint,0,.62,-.05);box(g,.84,.3,1.5,carbon,0,.82,-.05);const nose=new THREE.Mesh(new THREE.ConeGeometry(.42,2.2,4),paint);nose.rotation.x=Math.PI/2;nose.position.set(0,.63,2.55);g.add(nose);box(g,1.95,.16,.42,carbon,0,.47,3.55);box(g,2.3,.14,.48,paint,0,.45,-2.05);box(g,1.75,.12,.32,carbon,0,1.08,-1.15);for(const xx of [-.85,.85])for(const zz of [-1.25,1.15]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.49,.49,.32,24),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(xx,.52,zz);g.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.34,16),team===0xd8ff36?lime:metal);hub.rotation.z=Math.PI/2;hub.position.set(xx,.52,zz);g.add(hub);box(g,.11,.11,.8,metal,xx*.55,.54,zz)}const halo=new THREE.TorusGeometry(.48,.065,8,24,Math.PI);const h=new THREE.Mesh(halo,metal);h.position.set(0,1.12,.15);h.rotation.z=Math.PI;g.add(h);const helmet=new THREE.Mesh(new THREE.SphereGeometry(.31,18,14),mat(0xf2f1e8,.25,.2));helmet.position.set(0,1.22,-.05);g.add(helmet);const visor=box(g,.48,.12,.18,glass,0,1.23,.22);g.position.set(x,.12,z);g.rotation.y=heading;scene.add(g);return g}
 const colors=[0xd8ff36,0xe83e36,0x2466d8,0xf1f0e9,0x20a77a,0xe68c2c];
 const grid=curve.getPointAt(.006);const tangent=curve.getTangentAt(.006);const baseHeading=Math.atan2(tangent.x,tangent.z);
 const cars=[];for(let i=0;i<6;i++){const p=curve.getPointAt(.006-i*.004);const t=curve.getTangentAt(.006-i*.004);const offset=(i%2?2.4:-2.4);const x=p.x+t.z*offset,z=p.z-t.x*offset;const g=makeF1(colors[i],x,z,Math.atan2(t.x,t.z));cars.push({g,ai:i!==0,progress:.006-i*.004,speed:0,offset,lap:0})}
