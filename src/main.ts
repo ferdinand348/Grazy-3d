@@ -283,5 +283,6 @@ $('#close-about').addEventListener('click',()=>aboutDialog.close());
 document.querySelectorAll<HTMLAnchorElement>('[data-about-close]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();aboutDialog.close();document.querySelector('#print-service')?.scrollIntoView({behavior:'smooth'})}));
 
 $('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open));$('#menu').setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')});document.querySelectorAll<HTMLAnchorElement>('#nav a').forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-label','Menü öffnen')}));
+renderCatalog();
 drawCart();
 $('#open-cart').addEventListener('click',()=>setCartOpen(true));$('#close-cart').addEventListener('click',()=>setCartOpen(false));$('#shade').addEventListener('click',()=>setCartOpen(false));
