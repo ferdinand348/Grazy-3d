@@ -1,5 +1,12 @@
 import './styles.css';
-import { api } from '@appdeploy/client';
+const api = {
+  async post(path: string, payload: unknown) {
+    const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data?.error || 'Die Anfrage ist fehlgeschlagen.');
+    return { data };
+  },
+};
 
 type Product = {
   id:string; name:string; category:string; description:string; image:string;
@@ -302,7 +309,20 @@ $('#product-detail').addEventListener('close',()=>{
 function setCartOpen(open:boolean){document.body.classList.toggle('cart-open',open);$('#open-cart').setAttribute('aria-expanded',String(open));if(open)$('#close-cart').focus();else $('#open-cart').focus()}
 $('#open-cart').addEventListener('click',()=>setCartOpen(true));$('#close-cart').addEventListener('click',()=>setCartOpen(false));$('#shade').addEventListener('click',()=>setCartOpen(false));
 function renderOrderSummary(){const host=$('#order-summary');host.replaceChildren();let total=0;cart.forEach((quantity,id)=>{const p=catalog.find(x=>x.id===id);if(!p)return;total+=salePrice(p.price)*quantity;const line=document.createElement('p');line.textContent=quantity+' × '+p.name+' — '+euro(salePrice(p.price)*quantity);host.append(line)});const sum=document.createElement('strong');sum.textContent='Voraussichtlicher Gesamtbetrag: '+euro(total);host.append(sum)}
-$('#checkout').addEventListener('click',()=>{if(!cart.size)return;renderOrderSummary();($('#order') as HTMLDialogElement).showModal()});$('#close-order').addEventListener('click',()=>($('#order') as HTMLDialogElement).close());
+$('#checkout').addEventListener('click',async()=>{
+ if(!cart.size)return;
+ const button=$('#checkout') as HTMLButtonElement;
+ button.disabled=true;button.textContent='Weiter zu Stripe …';
+ try{
+  const response=await api.post('/api/checkout',{items:[...cart.entries()].map(([id,quantity])=>({id,quantity}))});
+  if(!response.data?.url)throw new Error('Stripe hat keinen Bezahl-Link geliefert.');
+  window.location.assign(response.data.url);
+ }catch(err){
+  console.warn('Stripe checkout failed',err);
+  message('Bezahlung konnte nicht gestartet werden. Bitte versuche es später erneut.');
+  button.disabled=false;button.innerHTML='Sicher bezahlen <span>↗</span>';
+ }
+});$('#close-order').addEventListener('click',()=>($('#order') as HTMLDialogElement).close());
 $('#order-form').addEventListener('submit',async e=>{e.preventDefault();if(!cart.size)return;const form=e.currentTarget as HTMLFormElement;const d=new FormData(form);const button=form.querySelector<HTMLButtonElement>('button[type=submit]');if(button){button.disabled=true;button.textContent='Wird gesendet …'}try{const response=await api.post('/api/orders/request',{name:String(d.get('name')),email:String(d.get('email')),phone:String(d.get('phone')),address:String(d.get('address')),postalCode:String(d.get('postalCode')),city:String(d.get('city')),items:[...cart.entries()].map(([id,quantity])=>({id,quantity}))});cart.clear();drawCart();form.reset();($('#order') as HTMLDialogElement).close();message(response.data?.emailSent===false?'Anfrage gespeichert, aber die E-Mail konnte nicht bestätigt werden. Bitte kontaktiere uns.':'Danke! Deine Bestellanfrage wurde gesendet. Wir melden uns per E-Mail.')}catch(err){console.warn('order request failed',err);message('Die Bestellanfrage konnte nicht gesendet werden. Bitte versuche es erneut.')}finally{if(button){button.disabled=false;button.textContent='Bestellanfrage senden ↗'}}});
 // Der Bezahlvorgang läuft sicher auf der gehosteten Stripe-Checkout-Seite.
 $('#inquiry').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget as HTMLFormElement;const d=new FormData(form);const b=form.querySelector<HTMLButtonElement>('button');if(b)b.disabled=true;try{await api.post('/api/inquiries',{name:String(d.get('name')),email:String(d.get('email')),idea:String(d.get('idea'))});form.reset();message('Danke! Deine Anfrage ist angekommen.')}catch{message('Anfrage fehlgeschlagen. Bitte erneut versuchen.')}finally{if(b)b.disabled=false}});
